@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.env*
+*.local.json
+outputs/
+runs/
+validation/
+*.zip
+*.sif
+agent_sessions/
+**/api_session.json
+**/interpretation_attempts/
+
+*.env
+build/
+dist/

@@ -1,0 +1,2 @@
+sample	unit	caller	platform	level	vcf	vcf_sample	bed
+PatientA	pool	GATK	10x	pool	/data/PatientA_GATK.vcf.gz	PatientA	/data/PatientA_callable.bed

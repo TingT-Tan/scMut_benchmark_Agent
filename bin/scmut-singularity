@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCMUT_ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+if [[ "${1:-}" == chat ]]; then
+  echo 'Use bin/scmut chat on the host; this launcher never mounts Codex authentication.' >&2
+  exit 2
+fi
+if [[ -z "${SCMUT_SIF:-}" || ! -f "$SCMUT_SIF" ]]; then
+  echo 'Set SCMUT_SIF to the existing scmut_final.sif path.' >&2
+  exit 2
+fi
+args=(exec --cleanenv --containall --bind "$SCMUT_ROOT:/work:rw" --pwd /work --env PYTHONPATH=/work)
+if [[ -n "${SCMUT_DATA:-}" ]]; then args+=(--bind "$SCMUT_DATA:/data:ro"); fi
+if [[ -n "${SCMUT_REFERENCE:-}" ]]; then args+=(--bind "$SCMUT_REFERENCE:/reference:ro"); fi
+if [[ -n "${SCMUT_RESULTS:-}" ]]; then args+=(--bind "$SCMUT_RESULTS:/results:ro"); fi
+exec singularity "${args[@]}" "$SCMUT_SIF" python3 -m scmut_bench_agent "$@"

@@ -1,0 +1,5 @@
+caller	contrast_label	delta_f1_pp	delta_precision_pp	delta_recall_pp	level	platform	reference_a	reference_b	sample	unit
+Monopogen	GATK＋FreeBayes 交集参考减去 GATK 参考	13.333333333333341	0.0	33.333333333333336	pool	10x	WES_hap_PASS3	WES_GATK_FreeBayes_shared	Demo1	Demo1
+Strelka2	GATK＋FreeBayes 交集参考减去 GATK 参考	-30.000000000000004	-50.0	-16.666666666666664	pool	10x	WES_hap_PASS3	WES_GATK_FreeBayes_shared	Demo1	Demo1
+Monopogen	GATK＋FreeBayes 交集参考减去 GATK 参考	13.333333333333341	0.0	33.333333333333336	pool	10x	WES_hap_PASS3	WES_GATK_FreeBayes_shared	Demo2	Demo2
+Strelka2	GATK＋FreeBayes 交集参考减去 GATK 参考	-30.000000000000004	-50.0	-16.666666666666664	pool	10x	WES_hap_PASS3	WES_GATK_FreeBayes_shared	Demo2	Demo2

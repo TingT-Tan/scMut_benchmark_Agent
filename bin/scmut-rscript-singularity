@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Host chat bridge: fixed R adapters execute in the existing SIF, no credentials.
+set -euo pipefail
+SCMUT_ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+: "${SCMUT_SIF:?Set SCMUT_SIF to the existing scmut_final.sif}"
+args=(exec --cleanenv --containall --bind "$SCMUT_ROOT:/work:rw" --pwd /work)
+if [[ -n "${SCMUT_RESULTS:-}" ]]; then args+=(--bind "$SCMUT_RESULTS:/results:rw"); fi
+translated=()
+for arg in "$@"; do
+  if [[ "$arg" == "$SCMUT_ROOT"* ]]; then translated+=("/work${arg#"$SCMUT_ROOT"}")
+  elif [[ -n "${SCMUT_RESULTS:-}" && "$arg" == "$SCMUT_RESULTS"* ]]; then translated+=("/results${arg#"$SCMUT_RESULTS"}")
+  else translated+=("$arg"); fi
+done
+exec singularity "${args[@]}" "$SCMUT_SIF" Rscript "${translated[@]}"

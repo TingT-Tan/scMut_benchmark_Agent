@@ -1,0 +1,5 @@
+sample	reference_id	vcf	build
+Demo1	WES_hap_PASS3	Demo1_GATK-only.vcf	synthetic-120bp
+Demo1	WES_GATK_FreeBayes_shared	Demo1_GATK+FreeBayes.vcf	synthetic-120bp
+Demo2	WES_hap_PASS3	Demo2_GATK-only.vcf	synthetic-120bp
+Demo2	WES_GATK_FreeBayes_shared	Demo2_GATK+FreeBayes.vcf	synthetic-120bp

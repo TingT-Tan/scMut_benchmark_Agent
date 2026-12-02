@@ -1,0 +1,7 @@
+# Inputs
+
+Pipeline config: evaluation (relative evaluation JSON), output (fresh directory), sample_beds, reference_labels and rscript. See examples/benchmark_inputs/config.json. Evaluation JSON specifies manifest, truth_manifest, fasta, sdf, backend, FILTER policy, record-ALT mode and bounded backend resources. Paths resolve relative to their configuration/manifest files.
+
+calls.tsv columns: sample, caller, platform, level, unit, vcf, build. truths.tsv: sample, reference_id, vcf, build. Explicit identity/region mappings are mandatory; filenames and chr naming do not establish patient identity or genome build. The example uses a synthetic-120bp reference, not a human assembly. Its tiny FASTA, FAI and prebuilt RTG SDF are included, so no large genome download is needed. To rebuild that synthetic SDF, run the image's `rtg format -o NEW_SDF reference.fa` in a separately writable location; no need to rebuild the SIF.
+
+Only biallelic SNV record-ALT is validated. Preserve FILTER, BED, matching, genotype/FORMAT FT and missing-value policies defined by the existing engine. No new GT-aware, indel, multiallelic or complex-representation support is introduced. Truth-free mode provides concordance, not precision/recall. Cell-type and Smart-seq2 generic templates remain in the source; their explicit patient/unit/region policies must be respected. See the CLI help and source templates for advanced fields.

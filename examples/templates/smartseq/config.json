@@ -1,0 +1,28 @@
+{
+  "evaluation": "evaluation.json",
+  "output": "../../../outputs/smartseq_new",
+  "reference_labels": {
+    "WES_hap_PASS3": "GATK-only",
+    "WES_GATK_FreeBayes_shared": "GATK+FreeBayes"
+  },
+  "rscript": "Rscript",
+  "smartseq": {
+    "callers": [
+      "GATK",
+      "Monovar"
+    ],
+    "cells_manifest": "cells.tsv",
+    "minimum_truth": 10,
+    "truth_basis": "reference",
+    "jaccard_weighting": "patient_equal",
+    "workers": 2,
+    "missing_policy": "stop",
+    "max_cells": 200,
+    "rules": {
+      "variant_scope": "biallelic_SNV_record_ALT",
+      "performance_aggregation": "cell_mean_then_patient_equal",
+      "reference_pairing": "same_cell_caller_both_references_eligible",
+      "truth_threshold_scope": "performance_and_paired_reference"
+    }
+  }
+}

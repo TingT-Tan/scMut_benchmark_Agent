@@ -1,0 +1,250 @@
+[
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo1",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 3,
+      "biallelic_SNV_records": 3,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 3,
+      "records": 3
+    },
+    "group": [
+      "Demo1",
+      "10x",
+      "pool",
+      "Demo1"
+    ],
+    "index": 0,
+    "kind": "call",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo1_Monopogen.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo1",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 2,
+      "biallelic_SNV_records": 2,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 2,
+      "records": 2
+    },
+    "group": [
+      "Demo1",
+      "10x",
+      "pool",
+      "Demo1"
+    ],
+    "index": 1,
+    "kind": "call",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo1_Strelka2.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo1",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 3,
+      "biallelic_SNV_records": 3,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 3,
+      "records": 3
+    },
+    "group": [
+      "Demo1",
+      "10x",
+      "pool",
+      "Demo1"
+    ],
+    "index": 0,
+    "kind": "truth",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo1_GATK-only.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo1",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 2,
+      "biallelic_SNV_records": 2,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 2,
+      "records": 2
+    },
+    "group": [
+      "Demo1",
+      "10x",
+      "pool",
+      "Demo1"
+    ],
+    "index": 1,
+    "kind": "truth",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo1_GATK+FreeBayes.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo2",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 3,
+      "biallelic_SNV_records": 3,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 3,
+      "records": 3
+    },
+    "group": [
+      "Demo2",
+      "10x",
+      "pool",
+      "Demo2"
+    ],
+    "index": 2,
+    "kind": "call",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo2_Monopogen.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo2",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 2,
+      "biallelic_SNV_records": 2,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 2,
+      "records": 2
+    },
+    "group": [
+      "Demo2",
+      "10x",
+      "pool",
+      "Demo2"
+    ],
+    "index": 3,
+    "kind": "call",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo2_Strelka2.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo2",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 3,
+      "biallelic_SNV_records": 3,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 3,
+      "records": 3
+    },
+    "group": [
+      "Demo2",
+      "10x",
+      "pool",
+      "Demo2"
+    ],
+    "index": 2,
+    "kind": "truth",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo2_GATK-only.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  },
+  {
+    "bed": "../benchmark_inputs/callable.bed",
+    "biological_sample": "Demo2",
+    "colocated_ALT_examples": [],
+    "contigs": [
+      "chr1"
+    ],
+    "coordinate_sorted": true,
+    "counts": {
+      "GT_missing": 2,
+      "biallelic_SNV_records": 2,
+      "eligible_sites_with_multiple_ALT_records": 0,
+      "eligible_unique_SNVs": 2,
+      "records": 2
+    },
+    "group": [
+      "Demo2",
+      "10x",
+      "pool",
+      "Demo2"
+    ],
+    "index": 3,
+    "kind": "truth",
+    "normalization_assessment": "Biallelic SNVs require no left alignment; other representations excluded, normalization not certified",
+    "normalization_header": false,
+    "path": "../benchmark_inputs/Demo2_GATK+FreeBayes.vcf",
+    "reference_bases_checked": true,
+    "reference_metadata": [],
+    "selected_sample": null,
+    "vcf_samples": []
+  }
+]

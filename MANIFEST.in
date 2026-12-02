@@ -1,0 +1,12 @@
+graft examples
+graft docs
+graft bin
+graft scripts
+graft tests
+graft containers
+include README.md CHANGELOG.md LICENSE_PENDING.md api.env.example
+global-exclude *.pyc *.local.json
+prune validation
+graft development
+include .gitignore
+include LICENSE

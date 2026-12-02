@@ -1,0 +1,5 @@
+sample	caller	platform	level	unit	vcf	build
+Demo1	Monopogen	10x	pool	Demo1	Demo1_Monopogen.vcf	synthetic-120bp
+Demo1	Strelka2	10x	pool	Demo1	Demo1_Strelka2.vcf	synthetic-120bp
+Demo2	Monopogen	10x	pool	Demo2	Demo2_Monopogen.vcf	synthetic-120bp
+Demo2	Strelka2	10x	pool	Demo2	Demo2_Strelka2.vcf	synthetic-120bp

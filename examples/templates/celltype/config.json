@@ -1,0 +1,9 @@
+{
+  "evaluation": "evaluation.json",
+  "output": "../../../outputs/celltype_new",
+  "reference_labels": {
+    "WES_hap_PASS3": "GATK-only",
+    "WES_GATK_FreeBayes_shared": "GATK+FreeBayes"
+  },
+  "rscript": "Rscript"
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+SCMUT_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export PYTHONPATH="$SCMUT_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from scmut_bench_agent.cli import main; raise SystemExit(main())' "$SCMUT_ROOT" "$@"

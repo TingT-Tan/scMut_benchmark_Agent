@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scmut-bench-agent"
+dynamic = ["version"]
+description = "Config-driven SNV benchmarking, level-aware analysis and evidence-bound reporting"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["rich>=13.9,<15", "prompt_toolkit>=3.0.48,<4"]
+
+[project.scripts]
+scmut = "scmut_bench_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scmut_bench_agent*"]
+
+[tool.setuptools.package-data]
+scmut_bench_agent = ["plotting/*.R"]
+
+[tool.setuptools.dynamic]
+version = {attr = "scmut_bench_agent.__version__"}

@@ -1,0 +1,13 @@
+{
+  "evaluation": "evaluation.json",
+  "output": "../../outputs/demo",
+  "sample_beds": {
+    "Demo1": "callable.bed",
+    "Demo2": "callable.bed"
+  },
+  "reference_labels": {
+    "WES_hap_PASS3": "GATK-only",
+    "WES_GATK_FreeBayes_shared": "GATK+FreeBayes"
+  },
+  "rscript": "Rscript"
+}

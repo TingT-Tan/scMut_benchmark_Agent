@@ -1,0 +1,2 @@
+sample	cell	unit	wes_id	caller	platform	level	vcf	vcf_sample	bed
+PatientA	CellA1	CellA1	WESA	GATK	Smart-seq2	cell	/data/CellA1_GATK.vcf.gz	CellA1	/data/CellA1_callable.bed

@@ -1,0 +1,62 @@
+[
+  {
+    "code": "analysis_scope",
+    "message": "('Demo1', '10x', 'pool', 'Demo1'): manifest declares 10x / pool; mode=reference",
+    "severity": "info"
+  },
+  {
+    "code": "build_not_certified",
+    "message": "('Demo1', '10x', 'pool', 'Demo1'): declared builds=['synthetic-120bp']; chromosome names cannot establish build compatibility. FASTA REF checks=True; SDF/FASTA assembly identity remains user responsibility",
+    "severity": "warning"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo1_Monopogen.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo1_Strelka2.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo1_GATK-only.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo1_GATK+FreeBayes.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "analysis_scope",
+    "message": "('Demo2', '10x', 'pool', 'Demo2'): manifest declares 10x / pool; mode=reference",
+    "severity": "info"
+  },
+  {
+    "code": "build_not_certified",
+    "message": "('Demo2', '10x', 'pool', 'Demo2'): declared builds=['synthetic-120bp']; chromosome names cannot establish build compatibility. FASTA REF checks=True; SDF/FASTA assembly identity remains user responsibility",
+    "severity": "warning"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo2_Monopogen.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo2_Strelka2.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo2_GATK-only.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  },
+  {
+    "code": "normalization_unknown",
+    "message": "../benchmark_inputs/Demo2_GATK+FreeBayes.vcf: no bcftools norm provenance; SNV restriction is checked, general normalization unknown",
+    "severity": "info"
+  }
+]

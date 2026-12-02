@@ -1,0 +1,27 @@
+Bootstrap: docker
+From: ubuntu:22.04
+
+%files
+    scmut_clean.tar.gz /opt/scmut.tar.gz
+
+%post
+    set -e
+
+    mkdir -p /opt/scmut
+    tar -xzf /opt/scmut.tar.gz -C /opt/scmut
+
+    # 构建阶段也需要使用 Conda 环境的 Python
+    export PATH=/opt/scmut/bin:$PATH
+    export CONDA_PREFIX=/opt/scmut
+
+    /opt/scmut/bin/conda-unpack
+
+    rm -f /opt/scmut.tar.gz
+
+%environment
+    export PATH=/opt/scmut/bin:$PATH
+    export CONDA_PREFIX=/opt/scmut
+    export PYTHONNOUSERSITE=1
+
+%runscript
+    exec "$@"

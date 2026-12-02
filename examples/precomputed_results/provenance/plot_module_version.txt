@@ -1,0 +1,3 @@
+Fixed R module 1.0.0
+Source: scmut_code/04-fig2.Rmd
+Module SHA256: 5736a25696a68011619fae8521904d3be6cde53b97b4f27b454e8129aaa82d76

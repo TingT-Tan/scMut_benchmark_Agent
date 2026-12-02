@@ -1,0 +1,9 @@
+# Results and reports
+
+The synthetic precomputed directory contains benchmark/config.json, benchmark/results.json, pipeline_config.json, tables, PNG/PDF figures, report.html and provenance. It can be loaded by --run directly. Figures come from fixed R functions; tables retain numerical precision. Public example provenance has location-only redaction; release_example_note.txt explains it. Original provenance hashes may refer to original metadata locations, not sanitized copies. Result metrics are unchanged.
+
+Reports retain analysis overview, input checks, results and downloads/methods. Appropriate results include variant counts, caller performance, concordance and reference sensitivity. AI-assisted selected-report exports use validated evidence choices; model failure preserves the base report. The precomputed example's base report does not claim a newly generated AI interpretation. The README's report screenshot uses the existing multi-sample synthetic base report.
+
+Zip downloads carry tables, figures and complete results. Offline HTML embeds images; attachments need the accompanying directory/archive. Standalone HTML does not run a server-side retry. Use API chat or scmut interpret with a fresh output directory and confirmation for interpretation-only repair. Read-only saved-result queries require no SIF; --replot and new fixed-R outputs require the documented scientific runtime.
+
+README screenshots were refreshed in the documentation-only follow-up. Terminal images replay actual rc4 records from the owner-authorized GEO-derived case, with local paths/session identifiers redacted; they are not the synthetic quick-start dataset. The benchmark plan replays a previously executed 18-task plan. The HTML image now shows the existing two-sample/two-caller synthetic report, including concordance; no plots were regenerated. No new model testing or scientific computation was performed.

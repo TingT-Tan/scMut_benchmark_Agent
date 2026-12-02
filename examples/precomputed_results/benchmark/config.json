@@ -1,0 +1,91 @@
+{
+  "attachments": [],
+  "backend": "rtg",
+  "backend_memory": "1G",
+  "backend_threads": 1,
+  "backend_timeout": 600,
+  "calls": [
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "caller": "Monopogen",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "Demo1",
+      "unit": "Demo1",
+      "vcf": "../../benchmark_inputs/Demo1_Monopogen.vcf"
+    },
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "caller": "Strelka2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "Demo1",
+      "unit": "Demo1",
+      "vcf": "../../benchmark_inputs/Demo1_Strelka2.vcf"
+    },
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "caller": "Monopogen",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "Demo2",
+      "unit": "Demo2",
+      "vcf": "../../benchmark_inputs/Demo2_Monopogen.vcf"
+    },
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "caller": "Strelka2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "Demo2",
+      "unit": "Demo2",
+      "vcf": "../../benchmark_inputs/Demo2_Strelka2.vcf"
+    }
+  ],
+  "evaluation_mode": "record-alt",
+  "fasta": "../../benchmark_inputs/reference.fa",
+  "filter": "PASS_or_dot",
+  "manifest": "../benchmark_inputs/calls.tsv",
+  "max_steps": 8,
+  "sdf": "../../benchmark_inputs/reference.sdf",
+  "truth_manifest": "../benchmark_inputs/truths.tsv",
+  "truths": [
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "reference_id": "WES_hap_PASS3",
+      "sample": "Demo1",
+      "unit": "Demo1",
+      "vcf": "../../benchmark_inputs/Demo1_GATK-only.vcf"
+    },
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "reference_id": "WES_GATK_FreeBayes_shared",
+      "sample": "Demo1",
+      "unit": "Demo1",
+      "vcf": "../../benchmark_inputs/Demo1_GATK+FreeBayes.vcf"
+    },
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "reference_id": "WES_hap_PASS3",
+      "sample": "Demo2",
+      "unit": "Demo2",
+      "vcf": "../../benchmark_inputs/Demo2_GATK-only.vcf"
+    },
+    {
+      "bed": "../../benchmark_inputs/callable.bed",
+      "build": "synthetic-120bp",
+      "reference_id": "WES_GATK_FreeBayes_shared",
+      "sample": "Demo2",
+      "unit": "Demo2",
+      "vcf": "../../benchmark_inputs/Demo2_GATK+FreeBayes.vcf"
+    }
+  ],
+  "variation_threshold": 0.2
+}

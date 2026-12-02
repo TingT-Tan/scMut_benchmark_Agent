@@ -1,0 +1,9 @@
+Sample	Caller or reference	Declared assembly	Contig naming	Normalization status	SNV records	Indel records	Multiallelic records	Unsupported records	Status
+Demo1	Monopogen	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	3	0	0	0	Review assembly / sample aliases
+Demo1	Strelka2	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	2	0	0	0	Review assembly / sample aliases
+Demo2	Monopogen	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	3	0	0	0	Review assembly / sample aliases
+Demo2	Strelka2	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	2	0	0	0	Review assembly / sample aliases
+Demo1	GATK-only	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	3	0	0	0	Review assembly / sample aliases
+Demo1	GATK+FreeBayes	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	2	0	0	0	Review assembly / sample aliases
+Demo2	GATK-only	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	3	0	0	0	Review assembly / sample aliases
+Demo2	GATK+FreeBayes	synthetic-120bp	Compatible naming	Unconfirmed; not normalized here	2	0	0	0	Review assembly / sample aliases

@@ -1,0 +1,12 @@
+{
+  "manifest": "calls.tsv",
+  "truth_manifest": "truths.tsv",
+  "fasta": "/reference/genome.fa",
+  "sdf": "/reference/genome.sdf",
+  "backend": "rtg",
+  "filter": "PASS_or_dot",
+  "evaluation_mode": "record-alt",
+  "backend_memory": "1G",
+  "backend_threads": 1,
+  "backend_timeout": 600
+}
