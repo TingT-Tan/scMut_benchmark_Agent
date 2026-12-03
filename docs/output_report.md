@@ -1,9 +1,28 @@
 # Results and reports
 
-The synthetic precomputed directory contains benchmark/config.json, benchmark/results.json, pipeline_config.json, tables, PNG/PDF figures, report.html and provenance. It can be loaded by --run directly. Figures come from fixed R functions; tables retain numerical precision. Public example provenance has location-only redaction; release_example_note.txt explains it. Original provenance hashes may refer to original metadata locations, not sanitized copies. Result metrics are unchanged.
+Open `report.html` in a browser to inspect input checks, variant counts, caller performance, concordance and reference sensitivity. The synthetic report includes results for two samples, two callers and two reference sets. Figures are embedded in the HTML for offline viewing. Keep the output directory together when sharing linked tables or archives. [Synthetic example](../examples/README.md)
 
-Reports retain analysis overview, input checks, results and downloads/methods. Appropriate results include variant counts, caller performance, concordance and reference sensitivity. AI-assisted selected-report exports use validated evidence choices; model failure preserves the base report. The precomputed example's base report does not claim a newly generated AI interpretation. The README's report screenshot uses the existing multi-sample synthetic base report.
+## Reading the tables
 
-Zip downloads carry tables, figures and complete results. Offline HTML embeds images; attachments need the accompanying directory/archive. Standalone HTML does not run a server-side retry. Use API chat or scmut interpret with a fresh output directory and confirmation for interpretation-only repair. Read-only saved-result queries require no SIF; --replot and new fixed-R outputs require the documented scientific runtime.
+| Saved file | Contents |
+| --- | --- |
+| `tables/performance.tsv` | Per-unit counts and accuracy metrics for each caller and reference. |
+| `tables/summaries.tsv` | Macro means and the number of units with a defined value for each metric. |
+| `tables/reference_sensitivity.tsv` | Paired differences between reference sets, in percentage points. In the example, the contrast is GATK+FreeBayes minus GATK-only. |
+| `tables/jaccard_by_sample.tsv` | Caller intersections, unions and Jaccard concordance for individual samples. |
+| `figures/` | PNG and PDF figures produced by the fixed R plotting functions. |
+| `benchmark/` and `provenance/` | Evaluation settings, saved results, software versions and plotting records. |
 
-README screenshots were refreshed in the documentation-only follow-up. Terminal images replay actual rc4 records from the owner-authorized GEO-derived case, with local paths/session identifiers redacted; they are not the synthetic quick-start dataset. The benchmark plan replays a previously executed 18-task plan. The HTML image now shows the existing two-sample/two-caller synthetic report, including concordance; no plots were regenerated. No new model testing or scientific computation was performed.
+Precision is `TP_call / (TP_call + FP)`. Recall is `TP_truth / (TP_truth + FN)`. F1 is their harmonic mean. A zero denominator leaves precision or recall undefined. F1 is undefined if either input is undefined, and is zero when both are defined and zero. In the pooled example, macro means give each sample with a defined metric equal weight. Compare callers across the same set of samples under the same reference.
+
+Jaccard concordance is the number of distinct alleles shared by both callers divided by the number reported by either. It is undefined when both sets are empty. High agreement alone cannot establish accuracy. [Variant and matching rules](input_format.md#variant-and-matching-rules)
+
+## Exporting a saved report
+
+To create a copy with downloadable archives, use `scmut report --run ./examples/precomputed_results --out ./outputs/base_report` from the release or repository root. The destination must be new. This command uses the saved tables and figures. `--replot` additionally uses R to redraw the PNGs and check their hashes against the saved images.
+
+Paths in the bundled example's provenance were made portable. Some recorded hashes identify files as they existed at the time of the original calculation. [Example provenance note](../examples/precomputed_results/provenance/release_example_note.txt)
+
+## Optional interpretations
+
+The base report can be read independently of an API interpretation. If interpretation fails on a selected report containing `scope_manifest.json`, use `scmut interpret --report REPORT_DIR --out NEW_DIR --api-env "$HOME/.config/scmut/api.env"` and review the confirmation prompt. This creates a separate report copy and reuses the existing tables and figures. Check any model-generated comparisons against the selected samples, references and tabulated values.

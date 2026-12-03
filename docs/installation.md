@@ -1,38 +1,57 @@
-# Installation and scientific container
+# Installation
 
-Install the Python wheel separately from the SIF. Python 3.10+ is required; Linux x86_64 / Python 3.13 was tested. The release wheelhouse supplies Rich, prompt_toolkit and transitive dependencies. Use `pip install --no-index --find-links wheelhouse ./scmut_bench_agent-0.3.0-py3-none-any.whl`, then `pip check`. There is no model SDK requirement. Other architectures require compatible wheels.
+Use Python 3.10 or newer. You can view the bundled HTML report in a browser before installing the CLI. For interactive queries about saved results, install the CLI and configure a model provider. Running a new benchmark also requires a scientific runtime. [API configuration](api_configuration.md) · [Quick start](quickstart.md)
 
-## Runtime
+## Install the CLI
 
-Check `apptainer --version` or `singularity --version`. On HPC, use the administrator-provided module if available. If absent, follow the [official Apptainer installation guide](https://apptainer.org/docs/admin/main/installation.html) for your OS and permissions; installing the Python CLI does not install Apptainer. No privileged installation was performed during this release preparation.
+For an offline installation, extract the full `scmut-cli-0.3.0-release.zip` asset from the GitHub release. In the directory containing `wheelhouse/`, run the following commands.
 
-## Obtain the SIF
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --no-index --find-links wheelhouse ./scmut_bench_agent-0.3.0-py3-none-any.whl
+python -m pip check
+scmut --help
+```
 
-Public Zenodo record URL, DOI and direct download are awaiting the author. The supplied upload-management link is not a public artifact URL. Do not substitute a guessed download link. Once published, download the file named `scmut_final.sif` from that record and save it under `containers/` in the extracted release.
+The release was tested on Linux x86_64 with Python 3.13. A Git checkout or GitHub source archive omits the wheelhouse. For either source installation, create and activate the virtual environment as above, then run `python -m pip install .` from the repository root. This resolves dependencies using your configured package index.
+
+## Obtain and check the scientific image
+
+Download `scmut_final.sif` (container v1.0.0, 4.8 GB) from [Zenodo](https://zenodo.org/records/24389278), DOI [10.5281/zenodo.24389278](https://doi.org/10.5281/zenodo.24389278). The CLI and container have independent version numbers. From the extracted release root, run:
 
 ```bash
 mkdir -p containers
 export SCMUT_SIF="$PWD/containers/scmut_final.sif"
-export SCMUT_RUNTIME="$(command -v apptainer || command -v singularity)"
-(cd containers && sha256sum -c SHA256SUMS)
-"$SCMUT_RUNTIME" inspect "$SCMUT_SIF"
-"$SCMUT_RUNTIME" exec --cleanenv "$SCMUT_SIF" python3 --version
-"$SCMUT_RUNTIME" exec --cleanenv "$SCMUT_SIF" rtg version
-"$SCMUT_RUNTIME" exec --cleanenv "$SCMUT_SIF" Rscript --vanilla -e 'for(p in c("ggplot2","dplyr","tidyr","pheatmap","scales")) stopifnot(requireNamespace(p,quietly=TRUE))'
+curl -fL --retry 3 -C - "https://zenodo.org/records/24389278/files/scmut_final.sif?download=1" \
+  -o "$SCMUT_SIF"
 ```
 
-Once the author supplies a public direct file link, download it with:
+The download supports resuming where the server permits range requests. If you already have the image, skip the download. The expected SHA256 is recorded in `containers/SHA256SUMS`; verify it before execution. The published record displays an MD5 digest, not a SHA256 digest.
+
+Whether you downloaded or received the image, verify the SHA256 digest before use. Run the remaining commands only after the checksum reports `scmut_final.sif: OK`.
 
 ```bash
-# Set SCMUT_SIF_URL to the public download link supplied by the author.
-# No public link is available at release preparation time.
-: "${SCMUT_SIF_URL:?Set the confirmed public Zenodo download URL first}"
-curl --fail --location "$SCMUT_SIF_URL" --output "$SCMUT_SIF"
+export SCMUT_SIF="$PWD/containers/scmut_final.sif"
 (cd containers && sha256sum -c SHA256SUMS)
 ```
 
-Expected SHA256 is in containers/SHA256SUMS. A mismatch stops installation: check that the file is complete and is the correct release artifact. Persist SCMUT_SIF in your own shell profile if desired. Export it again when working from a different release directory. Downloaded SIFs run directly: no rebuild, daemon or manually maintained background service is required. scMut invokes tools as needed. Host directories are explicitly bound; scientific execution uses a clean container environment, not personal model authentication mounts.
+On a Linux host with Apptainer or Singularity installed, select the runtime and check that it can read the image. On a cluster, load the site-provided runtime module first if needed.
 
-For conventional execution bind the extracted release as `/work:rw` using the README command; example references and data are relative under /work. For Workspace Agent execution run scripts/prepare_example.py: it resolves inputs/output/runtime/SIF paths into a local settings file. **Workspace mode uses the SIF in settings, not the saved-result --sif flag.** For saved-result queries omit --sif; for fixed R outputs add `--sif "$SCMUT_SIF"` to API chat (host Singularity is required by that existing saved-result bridge). On Apptainer-only hosts, Workspace settings support the apptainer executable, while the existing saved-result --sif bridge and bin/scmut-singularity launcher require a `singularity` executable. This existing limitation was not changed in this release. Plain report export without --replot requires neither SIF nor API.
+```bash
+export SCMUT_RUNTIME="$(command -v apptainer || command -v singularity)"
+"$SCMUT_RUNTIME" inspect "$SCMUT_SIF"
+"$SCMUT_RUNTIME" exec --cleanenv "$SCMUT_SIF" rtg version
+```
 
-The included reference_original.def is historical build provenance, not a certified byte-reproducible build of the distributed final SIF. The tested final image is supplied separately; reproducible-build and third-party redistribution questions remain pending.
+## Reference genome requirements
+
+The synthetic example includes its FASTA, index and SDF. Saved-table queries require no reference genome. New benchmarks on your own data require matching reference files; see [reference genome preparation](reference_genome.md).
+
+## Use the image
+
+- **Saved-result mode.** Queries read saved tables on the host. For new figures or a selected report, `scmut chat --run` can use host R via `--rscript` or the image via `--sif "$SCMUT_SIF"`. The saved-result image option requires an executable named `singularity` on `PATH`.
+- **Workspace mode.** `python3 scripts/prepare_example.py --sif "$SCMUT_SIF"` records the image path and the detected Apptainer or Singularity executable in `settings.local.json`. Pass that file to `scmut chat --workspace` with `--settings`.
+- **Model-free benchmark.** Bind the extracted release inside the container and run `scmut_bench_agent run` there. The quick start includes the complete command. [Quick start](quickstart.md)
+
+The container definition and explicit Linux environment specification preserve information about the build. Recreating the final image byte for byte from these files has not been established. [Container files](../containers/) · [Redistribution status](../LICENSE_PENDING.md)

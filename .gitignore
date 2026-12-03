@@ -1,4 +1,6 @@
 __pycache__/
+.DS_Store
+.venv/
 *.pyc
 *.egg-info/
 .env*
@@ -9,7 +11,9 @@ validation/
 *.zip
 *.sif
 agent_sessions/
+chat_sessions/
 **/api_session.json
+**/terminal_trace.jsonl
 **/interpretation_attempts/
 
 *.env
