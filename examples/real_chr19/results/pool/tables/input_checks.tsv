@@ -1,0 +1,31 @@
+Sample	Caller or reference	Declared assembly	Contig naming	Normalization status	SNV records	Indel records	Multiallelic records	Unsupported records	Status
+P4_cSCC	GATK	Unknown	Compatible naming	Header provenance; not normalized here	3997	291	0	0	Review assembly / sample aliases
+P4_cSCC	cellsnp-lite	Unknown	Compatible naming	Unconfirmed; not normalized here	5927	0	0	0	Review assembly / sample aliases
+P4_cSCC	Samtools	Unknown	Compatible naming	Header provenance; not normalized here	2530	89	0	0	Review assembly / sample aliases
+P4_cSCC	Freebayes	Unknown	Compatible naming	Header provenance; not normalized here	3857	213	0	207	Review assembly / sample aliases
+P4_cSCC	Varscan2	Unknown	Compatible naming	Header provenance; not normalized here	9888	0	0	0	Review assembly / sample aliases
+P4_cSCC	Strelka2	Unknown	Compatible naming	Header provenance; not normalized here	3621	263	0	0	Review assembly / sample aliases
+P4_cSCC	Monopogen	Unknown	Compatible naming	Unconfirmed; not normalized here	2658	169	0	0	Review assembly / sample aliases
+P4_cSCC	scSNV	Unknown	Compatible naming	Unconfirmed; not normalized here	6774	0	0	0	Review assembly / sample aliases
+P5_cSCC	GATK	Unknown	Compatible naming	Header provenance; not normalized here	7092	536	0	0	Review assembly / sample aliases
+P5_cSCC	cellsnp-lite	Unknown	Compatible naming	Unconfirmed; not normalized here	3943	0	0	0	Review assembly / sample aliases
+P5_cSCC	Samtools	Unknown	Compatible naming	Header provenance; not normalized here	3795	142	0	0	Review assembly / sample aliases
+P5_cSCC	Freebayes	Unknown	Compatible naming	Header provenance; not normalized here	5533	335	0	452	Review assembly / sample aliases
+P5_cSCC	Varscan2	Unknown	Compatible naming	Header provenance; not normalized here	19769	0	0	0	Review assembly / sample aliases
+P5_cSCC	Strelka2	Unknown	Compatible naming	Header provenance; not normalized here	5819	356	0	0	Review assembly / sample aliases
+P5_cSCC	Monopogen	Unknown	Compatible naming	Unconfirmed; not normalized here	4191	405	0	0	Review assembly / sample aliases
+P5_cSCC	scSNV	Unknown	Compatible naming	Unconfirmed; not normalized here	3400	0	0	0	Review assembly / sample aliases
+P6_cSCC	GATK	Unknown	Compatible naming	Header provenance; not normalized here	7233	521	0	0	Review assembly / sample aliases
+P6_cSCC	cellsnp-lite	Unknown	Compatible naming	Unconfirmed; not normalized here	5328	0	0	0	Review assembly / sample aliases
+P6_cSCC	Samtools	Unknown	Compatible naming	Header provenance; not normalized here	3254	125	0	0	Review assembly / sample aliases
+P6_cSCC	Freebayes	Unknown	Compatible naming	Header provenance; not normalized here	5339	307	0	328	Review assembly / sample aliases
+P6_cSCC	Varscan2	Unknown	Compatible naming	Header provenance; not normalized here	17481	0	0	0	Review assembly / sample aliases
+P6_cSCC	Strelka2	Unknown	Compatible naming	Header provenance; not normalized here	5318	309	0	0	Review assembly / sample aliases
+P6_cSCC	Monopogen	Unknown	Compatible naming	Unconfirmed; not normalized here	4148	379	0	0	Review assembly / sample aliases
+P6_cSCC	scSNV	Unknown	Compatible naming	Unconfirmed; not normalized here	5805	0	0	0	Review assembly / sample aliases
+P4_cSCC	GATK-only	Unknown	Compatible naming	Header provenance; not normalized here	7332	1109	0	15	Review assembly / sample aliases
+P4_cSCC	GATK+FreeBayes	Unknown	Compatible naming	Header provenance; not normalized here	6560	736	0	0	Review assembly / sample aliases
+P5_cSCC	GATK-only	Unknown	Compatible naming	Header provenance; not normalized here	12285	1146	0	14	Review assembly / sample aliases
+P5_cSCC	GATK+FreeBayes	Unknown	Compatible naming	Header provenance; not normalized here	10425	719	0	0	Review assembly / sample aliases
+P6_cSCC	GATK-only	Unknown	Compatible naming	Header provenance; not normalized here	6920	918	0	11	Review assembly / sample aliases
+P6_cSCC	GATK+FreeBayes	Unknown	Compatible naming	Header provenance; not normalized here	6315	629	0	0	Review assembly / sample aliases

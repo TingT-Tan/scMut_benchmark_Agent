@@ -48,7 +48,7 @@ def build(backend,kind):
         vals={m:[r['delta_'+m+'_pp'] for r in rr if r.get('delta_'+m+'_pp') is not None] for m in ('precision','recall','f1')}
         means={m:sum(v)/len(v) if v else None for m,v in vals.items()};n=len({r['sample'] for r in rr});label=(ct+' / ' if ct else '')+caller
         if all(v is not None for v in means.values()):
-            add('reference_sensitivity',f"{label}: {backend.labels['WES_GATK_FreeBayes_shared']} − {backend.labels['WES_hap_PASS3']} changes mean Precision by {means['precision']:+.1f}, Recall by {means['recall']:+.1f} and F1 by {means['f1']:+.1f} percentage points across {n} paired patients.",{'stratum':ct,'caller':caller,'paired_patients':n,'metric_defined_patients':{k:len(v) for k,v in vals.items()},'delta_pp':means},[comparison['evidence_id']])
+            add('reference_sensitivity',f"{label}: {comparison['direction']} changes mean Precision by {means['precision']:+.1f}, Recall by {means['recall']:+.1f} and F1 by {means['f1']:+.1f} percentage points across {n} paired patients.",{'stratum':ct,'caller':caller,'paired_patients':n,'metric_defined_patients':{k:len(v) for k,v in vals.items()},'delta_pp':means},[comparison['evidence_id']])
     # Reference-ranking stability on complete common, finite-F1 paired patients.
     strata=defaultdict(list)
     for r in paired:strata[r.get('cell_type')].append(r)
@@ -58,7 +58,7 @@ def build(backend,kind):
             base=r.get('f1_base');inter=r.get('f1_intersection')
             if kind!='smartseq':
                 hit=[x for x in rows if x['sample']==r['sample'] and x['caller']==r['caller'] and backend.cell_type(x)==ct]
-                base=next((x['f1'] for x in hit if x['reference_id']=='WES_hap_PASS3'),None);inter=next((x['f1'] for x in hit if x['reference_id']=='WES_GATK_FreeBayes_shared'),None)
+                base=next((x['f1'] for x in hit if x['reference_id']==comparison.get('reference_a')),None);inter=next((x['f1'] for x in hit if x['reference_id']==comparison.get('reference_b')),None)
             if base is not None and inter is not None:bypatient[r['sample']][r['caller']]=(base,inter)
         callers=set(backend.scope['callers']);complete=[x for x in bypatient.values() if set(x)==callers]
         if len(callers)>=2 and complete:

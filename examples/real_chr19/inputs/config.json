@@ -1,0 +1,5 @@
+{
+  "evaluation": "evaluation.json",
+  "output": "../results/new_run",
+  "rscript": "Rscript"
+}

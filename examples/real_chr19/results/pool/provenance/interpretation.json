@@ -1,0 +1,4439 @@
+{
+  "source_sha256": "1d420cd3bfc9d9b53e6a2ba23be7239cee716ae83f23d09117daee65b3a9b4c7",
+  "scope": {
+    "samples": [
+      "P4_cSCC",
+      "P5_cSCC",
+      "P6_cSCC"
+    ],
+    "callers": [
+      "Freebayes",
+      "GATK",
+      "Monopogen",
+      "Samtools",
+      "Strelka2",
+      "Varscan2",
+      "cellsnp-lite",
+      "scSNV"
+    ],
+    "references": [
+      "GATK-only",
+      "GATK+FreeBayes"
+    ],
+    "cell_types": []
+  },
+  "catalog": {
+    "source_sha256": "1d420cd3bfc9d9b53e6a2ba23be7239cee716ae83f23d09117daee65b3a9b4c7",
+    "scope": {
+      "samples": [
+        "P4_cSCC",
+        "P5_cSCC",
+        "P6_cSCC"
+      ],
+      "callers": [
+        "Freebayes",
+        "GATK",
+        "Monopogen",
+        "Samtools",
+        "Strelka2",
+        "Varscan2",
+        "cellsnp-lite",
+        "scSNV"
+      ],
+      "references": [
+        "GATK-only",
+        "GATK+FreeBayes"
+      ],
+      "cell_types": []
+    },
+    "level": "pool",
+    "panels": {
+      "performance|Pool|GATK+FreeBayes": [
+        "E1",
+        "E2",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "performance|Pool|GATK-only": [
+        "E3",
+        "E4",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27"
+      ],
+      "concordance|Pool|": [
+        "E5"
+      ],
+      "reference_sensitivity|Pool|": [
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "variant_counts|Pool|": [
+        "E15"
+      ]
+    },
+    "facts": {
+      "E1": {
+        "id": "E1",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "GATK+FreeBayes: Monopogen has the highest numerical mean F1 (0.872) within this selected population. Freebayes has F1 0.743.",
+        "values": {
+          "stratum": null,
+          "reference": "GATK+FreeBayes",
+          "rows": [
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9095107226527301,
+              "precision_defined_n": 3,
+              "recall": 0.8373508823819383,
+              "recall_defined_n": 3,
+              "f1": 0.8718243786330593,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Freebayes",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6952072824596703,
+              "precision_defined_n": 3,
+              "recall": 0.7991718426501034,
+              "recall_defined_n": 3,
+              "f1": 0.7429665935418582,
+              "f1_defined_n": 3
+            }
+          ]
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E2": {
+        "id": "E2",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "GATK+FreeBayes: Varscan2 has the highest numerical mean Recall (0.898), with Precision 0.488 and F1 0.632.",
+        "values": {
+          "stratum": null,
+          "reference": "GATK+FreeBayes",
+          "row": {
+            "reference": "GATK+FreeBayes",
+            "caller": "Varscan2",
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "N": 3,
+            "precision": 0.48826255283466363,
+            "precision_defined_n": 3,
+            "recall": 0.8982672779256631,
+            "recall_defined_n": 3,
+            "f1": 0.6320706180950826,
+            "f1_defined_n": 3
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E3": {
+        "id": "E3",
+        "panel": "performance|Pool|GATK-only",
+        "text": "GATK-only: Monopogen has the highest numerical mean F1 (0.875) within this selected population. Strelka2 has F1 0.738.",
+        "values": {
+          "stratum": null,
+          "reference": "GATK-only",
+          "rows": [
+            {
+              "reference": "GATK-only",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9418113373781062,
+              "precision_defined_n": 3,
+              "recall": 0.8186601873411782,
+              "recall_defined_n": 3,
+              "f1": 0.8753639882778329,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Strelka2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.7061674554485681,
+              "precision_defined_n": 3,
+              "recall": 0.7742815057623855,
+              "recall_defined_n": 3,
+              "f1": 0.7382543202361456,
+              "f1_defined_n": 3
+            }
+          ]
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E4": {
+        "id": "E4",
+        "panel": "performance|Pool|GATK-only",
+        "text": "GATK-only: Varscan2 has the highest numerical mean Recall (0.881), with Precision 0.507 and F1 0.643.",
+        "values": {
+          "stratum": null,
+          "reference": "GATK-only",
+          "row": {
+            "reference": "GATK-only",
+            "caller": "Varscan2",
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "N": 3,
+            "precision": 0.5069594890047802,
+            "precision_defined_n": 3,
+            "recall": 0.8805393176228257,
+            "recall_defined_n": 3,
+            "f1": 0.6431726511820276,
+            "f1_defined_n": 3
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E5": {
+        "id": "E5",
+        "panel": "concordance|Pool|",
+        "text": "Freebayes and Strelka2 have the highest observed off-diagonal mean Jaccard (0.747) in this scope.",
+        "values": {
+          "cell_type": null,
+          "caller_a": "Freebayes",
+          "caller_b": "Strelka2",
+          "mean_jaccard": 0.7467911115663511,
+          "valid_samples": 3
+        },
+        "source": [
+          "E3"
+        ]
+      },
+      "E6": {
+        "id": "E6",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "GATK: GATK+FreeBayes minus GATK-only changes mean Precision by -3.4, Recall by +0.5 and F1 by -1.0 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "GATK",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -3.352851346029991,
+            "recall": 0.47431907248625854,
+            "f1": -1.0419254260721729
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E7": {
+        "id": "E7",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "cellsnp-lite: GATK+FreeBayes minus GATK-only changes mean Precision by -1.2, Recall by +0.9 and F1 by -0.6 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "cellsnp-lite",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -1.2068050877777365,
+            "recall": 0.8994375327104324,
+            "f1": -0.5983109538432008
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E8": {
+        "id": "E8",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "Samtools: GATK+FreeBayes minus GATK-only changes mean Precision by -1.8, Recall by +1.6 and F1 by +0.1 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "Samtools",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -1.7607782763528517,
+            "recall": 1.6451796746954332,
+            "f1": 0.06907637965471262
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E9": {
+        "id": "E9",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "Freebayes: GATK+FreeBayes minus GATK-only changes mean Precision by +0.0, Recall by +4.4 and F1 by +2.0 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "Freebayes",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": 0.0,
+            "recall": 4.408470919743491,
+            "f1": 2.0308046441286103
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E10": {
+        "id": "E10",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "Varscan2: GATK+FreeBayes minus GATK-only changes mean Precision by -1.9, Recall by +1.8 and F1 by -1.1 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "Varscan2",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -1.8696936170116494,
+            "recall": 1.7727960302837336,
+            "f1": -1.110203308694498
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E11": {
+        "id": "E11",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "Strelka2: GATK+FreeBayes minus GATK-only changes mean Precision by -2.4, Recall by +1.8 and F1 by -0.6 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "Strelka2",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -2.413516881663691,
+            "recall": 1.7890435477878721,
+            "f1": -0.5549653851625425
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E12": {
+        "id": "E12",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "Monopogen: GATK+FreeBayes minus GATK-only changes mean Precision by -3.2, Recall by +1.9 and F1 by -0.4 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "Monopogen",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -3.230061472537597,
+            "recall": 1.8690695040760115,
+            "f1": -0.35396096447735487
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E13": {
+        "id": "E13",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "scSNV: GATK+FreeBayes minus GATK-only changes mean Precision by -2.4, Recall by +1.1 and F1 by -0.7 percentage points across 3 paired patients.",
+        "values": {
+          "stratum": null,
+          "caller": "scSNV",
+          "paired_patients": 3,
+          "metric_defined_patients": {
+            "precision": 3,
+            "recall": 3,
+            "f1": 3
+          },
+          "delta_pp": {
+            "precision": -2.3897480840138985,
+            "recall": 1.0546532331805136,
+            "f1": -0.7367145819357379
+          }
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E14": {
+        "id": "E14",
+        "panel": "reference_sensitivity|Pool|",
+        "text": "2 of 8 callers change mean-F1 rank between the two references on 3 complete paired patients.",
+        "values": {
+          "stratum": null,
+          "paired_patients": 3,
+          "rank_base": {
+            "Freebayes": 3,
+            "GATK": 6,
+            "Monopogen": 1,
+            "Samtools": 7,
+            "Strelka2": 2,
+            "Varscan2": 4,
+            "cellsnp-lite": 8,
+            "scSNV": 5
+          },
+          "rank_intersection": {
+            "Freebayes": 2,
+            "GATK": 6,
+            "Monopogen": 1,
+            "Samtools": 7,
+            "Strelka2": 3,
+            "Varscan2": 4,
+            "cellsnp-lite": 8,
+            "scSNV": 5
+          },
+          "changed": 2
+        },
+        "source": [
+          "E4"
+        ]
+      },
+      "E15": {
+        "id": "E15",
+        "panel": "variant_counts|Pool|",
+        "text": "Varscan2 has the highest mean eligible SNV record count (589) in this scope.",
+        "values": {
+          "stratum": null,
+          "row": {
+            "caller": "Varscan2",
+            "cell_type": null,
+            "mean_variant": 588.6666666666666,
+            "patients": 3
+          },
+          "saved_tables": [
+            "tables/variant_counts.tsv"
+          ]
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E16": {
+        "id": "E16",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "GATK+FreeBayes mean Precision ranks: Monopogen 0.910 (rank 1); Freebayes 0.695 (rank 2); Strelka2 0.682 (rank 3); GATK 0.661 (rank 4); scSNV 0.599 (rank 5); Samtools 0.596 (rank 6); Varscan2 0.488 (rank 7); cellsnp-lite 0.306 (rank 8).",
+        "values": {
+          "metric": "precision",
+          "metric_ranks": {
+            "applicable": true,
+            "rows": [
+              {
+                "caller": "Monopogen",
+                "value": 0.9095107226527301,
+                "rank": 1,
+                "highest": true,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Freebayes",
+                "value": 0.6952072824596703,
+                "rank": 2,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Strelka2",
+                "value": 0.6820322866319312,
+                "rank": 3,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "GATK",
+                "value": 0.6608674132329806,
+                "rank": 4,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "scSNV",
+                "value": 0.5985485667149638,
+                "rank": 5,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Samtools",
+                "value": 0.5956672994081155,
+                "rank": 6,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Varscan2",
+                "value": 0.48826255283466363,
+                "rank": 7,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "cellsnp-lite",
+                "value": 0.30553069560464235,
+                "rank": 8,
+                "highest": false,
+                "lowest": true,
+                "defined_units": 3
+              }
+            ]
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E17": {
+        "id": "E17",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "GATK+FreeBayes mean Recall ranks: Varscan2 0.898 (rank 1); Monopogen 0.837 (rank 2); Freebayes 0.799 (rank 3); Strelka2 0.792 (rank 4); scSNV 0.669 (rank 5); Samtools 0.567 (rank 6); GATK 0.561 (rank 7); cellsnp-lite 0.498 (rank 8).",
+        "values": {
+          "metric": "recall",
+          "metric_ranks": {
+            "applicable": true,
+            "rows": [
+              {
+                "caller": "Varscan2",
+                "value": 0.8982672779256631,
+                "rank": 1,
+                "highest": true,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Monopogen",
+                "value": 0.8373508823819383,
+                "rank": 2,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Freebayes",
+                "value": 0.7991718426501034,
+                "rank": 3,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Strelka2",
+                "value": 0.7921719412402642,
+                "rank": 4,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "scSNV",
+                "value": 0.6690451542936016,
+                "rank": 5,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Samtools",
+                "value": 0.567238489598738,
+                "rank": 6,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "GATK",
+                "value": 0.5609410430839002,
+                "rank": 7,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "cellsnp-lite",
+                "value": 0.4978803115449078,
+                "rank": 8,
+                "highest": false,
+                "lowest": true,
+                "defined_units": 3
+              }
+            ]
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E18": {
+        "id": "E18",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "GATK+FreeBayes mean F1 ranks: Monopogen 0.872 (rank 1); Freebayes 0.743 (rank 2); Strelka2 0.733 (rank 3); Varscan2 0.632 (rank 4); scSNV 0.631 (rank 5); GATK 0.604 (rank 6); Samtools 0.581 (rank 7); cellsnp-lite 0.378 (rank 8).",
+        "values": {
+          "metric": "f1",
+          "metric_ranks": {
+            "applicable": true,
+            "rows": [
+              {
+                "caller": "Monopogen",
+                "value": 0.8718243786330593,
+                "rank": 1,
+                "highest": true,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Freebayes",
+                "value": 0.7429665935418582,
+                "rank": 2,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Strelka2",
+                "value": 0.73270466638452,
+                "rank": 3,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Varscan2",
+                "value": 0.6320706180950826,
+                "rank": 4,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "scSNV",
+                "value": 0.6307968439750672,
+                "rank": 5,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "GATK",
+                "value": 0.604386486634143,
+                "rank": 6,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Samtools",
+                "value": 0.5807480728260185,
+                "rank": 7,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "cellsnp-lite",
+                "value": 0.37835047464150867,
+                "rank": 8,
+                "highest": false,
+                "lowest": true,
+                "defined_units": 3
+              }
+            ]
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E19": {
+        "id": "E19",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "Under GATK+FreeBayes, Monopogen has Precision 0.910 and Recall 0.837; Varscan2 has Precision 0.488 and Recall 0.898. The latter has +6.1 percentage points of Recall and -42.1 percentage points of Precision relative to Monopogen.",
+        "values": {
+          "precision_focus": {
+            "reference": "GATK+FreeBayes",
+            "caller": "Monopogen",
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "N": 3,
+            "precision": 0.9095107226527301,
+            "precision_defined_n": 3,
+            "recall": 0.8373508823819383,
+            "recall_defined_n": 3,
+            "f1": 0.8718243786330593,
+            "f1_defined_n": 3
+          },
+          "recall_focus": {
+            "reference": "GATK+FreeBayes",
+            "caller": "Varscan2",
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "N": 3,
+            "precision": 0.48826255283466363,
+            "precision_defined_n": 3,
+            "recall": 0.8982672779256631,
+            "recall_defined_n": 3,
+            "f1": 0.6320706180950826,
+            "f1_defined_n": 3
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E20": {
+        "id": "E20",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "Monopogen and Freebayes have mean F1 0.872 and 0.743, a numerical difference of 12.9 percentage points. These are descriptive comparisons within the selected population.",
+        "values": {
+          "rows": [
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9095107226527301,
+              "precision_defined_n": 3,
+              "recall": 0.8373508823819383,
+              "recall_defined_n": 3,
+              "f1": 0.8718243786330593,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Freebayes",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6952072824596703,
+              "precision_defined_n": 3,
+              "recall": 0.7991718426501034,
+              "recall_defined_n": 3,
+              "f1": 0.7429665935418582,
+              "f1_defined_n": 3
+            }
+          ],
+          "difference_pp": 12.885778509120104
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E21": {
+        "id": "E21",
+        "panel": "performance|Pool|GATK+FreeBayes",
+        "text": "Across 3 selected patients, scSNV ranges from F1 0.551 in P5_cSCC to 0.682 in P6_cSCC (13.1 percentage points). Patient-level values are retained alongside the cohort mean.",
+        "values": {
+          "low": {
+            "backend": "rtg",
+            "caller": "scSNV",
+            "eligible_calls": 272,
+            "eligible_truth": 276,
+            "evaluation_mode": "record-alt",
+            "f1": 0.551094890510949,
+            "fn": 125,
+            "fp": 121,
+            "level": "pool",
+            "mode": "reference",
+            "platform": "10x",
+            "precision": 0.5551470588235294,
+            "recall": 0.5471014492753623,
+            "reference_id": "GATK+FreeBayes",
+            "sample": "P5_cSCC",
+            "tp_call": 151,
+            "tp_truth": 151,
+            "unit": "P5_cSCC"
+          },
+          "high": {
+            "backend": "rtg",
+            "caller": "scSNV",
+            "eligible_calls": 342,
+            "eligible_truth": 294,
+            "evaluation_mode": "record-alt",
+            "f1": 0.6823899371069183,
+            "fn": 77,
+            "fp": 125,
+            "level": "pool",
+            "mode": "reference",
+            "platform": "10x",
+            "precision": 0.6345029239766082,
+            "recall": 0.7380952380952381,
+            "reference_id": "GATK+FreeBayes",
+            "sample": "P6_cSCC",
+            "tp_call": 217,
+            "tp_truth": 217,
+            "unit": "P6_cSCC"
+          },
+          "n": 3,
+          "range_pp": 13.129504659596936
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E22": {
+        "id": "E22",
+        "panel": "performance|Pool|GATK-only",
+        "text": "GATK-only mean Precision ranks: Monopogen 0.942 (rank 1); Strelka2 0.706 (rank 2); Freebayes 0.695 (rank 3); GATK 0.694 (rank 4); scSNV 0.622 (rank 5); Samtools 0.613 (rank 6); Varscan2 0.507 (rank 7); cellsnp-lite 0.318 (rank 8).",
+        "values": {
+          "metric": "precision",
+          "metric_ranks": {
+            "applicable": true,
+            "rows": [
+              {
+                "caller": "Monopogen",
+                "value": 0.9418113373781062,
+                "rank": 1,
+                "highest": true,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Strelka2",
+                "value": 0.7061674554485681,
+                "rank": 2,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Freebayes",
+                "value": 0.6952072824596703,
+                "rank": 3,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "GATK",
+                "value": 0.6943959266932804,
+                "rank": 4,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "scSNV",
+                "value": 0.6224460475551028,
+                "rank": 5,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Samtools",
+                "value": 0.6132750821716441,
+                "rank": 6,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Varscan2",
+                "value": 0.5069594890047802,
+                "rank": 7,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "cellsnp-lite",
+                "value": 0.31759874648241976,
+                "rank": 8,
+                "highest": false,
+                "lowest": true,
+                "defined_units": 3
+              }
+            ]
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E23": {
+        "id": "E23",
+        "panel": "performance|Pool|GATK-only",
+        "text": "GATK-only mean Recall ranks: Varscan2 0.881 (rank 1); Monopogen 0.819 (rank 2); Strelka2 0.774 (rank 3); Freebayes 0.755 (rank 4); scSNV 0.658 (rank 5); GATK 0.556 (rank 6); Samtools 0.551 (rank 7); cellsnp-lite 0.489 (rank 8).",
+        "values": {
+          "metric": "recall",
+          "metric_ranks": {
+            "applicable": true,
+            "rows": [
+              {
+                "caller": "Varscan2",
+                "value": 0.8805393176228257,
+                "rank": 1,
+                "highest": true,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Monopogen",
+                "value": 0.8186601873411782,
+                "rank": 2,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Strelka2",
+                "value": 0.7742815057623855,
+                "rank": 3,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Freebayes",
+                "value": 0.7550871334526686,
+                "rank": 4,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "scSNV",
+                "value": 0.6584986219617964,
+                "rank": 5,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "GATK",
+                "value": 0.5561978523590376,
+                "rank": 6,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Samtools",
+                "value": 0.5507866928517837,
+                "rank": 7,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "cellsnp-lite",
+                "value": 0.48888593621780346,
+                "rank": 8,
+                "highest": false,
+                "lowest": true,
+                "defined_units": 3
+              }
+            ]
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E24": {
+        "id": "E24",
+        "panel": "performance|Pool|GATK-only",
+        "text": "GATK-only mean F1 ranks: Monopogen 0.875 (rank 1); Strelka2 0.738 (rank 2); Freebayes 0.723 (rank 3); Varscan2 0.643 (rank 4); scSNV 0.638 (rank 5); GATK 0.615 (rank 6); Samtools 0.580 (rank 7); cellsnp-lite 0.384 (rank 8).",
+        "values": {
+          "metric": "f1",
+          "metric_ranks": {
+            "applicable": true,
+            "rows": [
+              {
+                "caller": "Monopogen",
+                "value": 0.8753639882778329,
+                "rank": 1,
+                "highest": true,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Strelka2",
+                "value": 0.7382543202361456,
+                "rank": 2,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Freebayes",
+                "value": 0.7226585471005721,
+                "rank": 3,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Varscan2",
+                "value": 0.6431726511820276,
+                "rank": 4,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "scSNV",
+                "value": 0.6381639897944246,
+                "rank": 5,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "GATK",
+                "value": 0.6148057408948646,
+                "rank": 6,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "Samtools",
+                "value": 0.5800573090294714,
+                "rank": 7,
+                "highest": false,
+                "lowest": false,
+                "defined_units": 3
+              },
+              {
+                "caller": "cellsnp-lite",
+                "value": 0.3843335841799407,
+                "rank": 8,
+                "highest": false,
+                "lowest": true,
+                "defined_units": 3
+              }
+            ]
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E25": {
+        "id": "E25",
+        "panel": "performance|Pool|GATK-only",
+        "text": "Under GATK-only, Monopogen has Precision 0.942 and Recall 0.819; Varscan2 has Precision 0.507 and Recall 0.881. The latter has +6.2 percentage points of Recall and -43.5 percentage points of Precision relative to Monopogen.",
+        "values": {
+          "precision_focus": {
+            "reference": "GATK-only",
+            "caller": "Monopogen",
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "N": 3,
+            "precision": 0.9418113373781062,
+            "precision_defined_n": 3,
+            "recall": 0.8186601873411782,
+            "recall_defined_n": 3,
+            "f1": 0.8753639882778329,
+            "f1_defined_n": 3
+          },
+          "recall_focus": {
+            "reference": "GATK-only",
+            "caller": "Varscan2",
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "N": 3,
+            "precision": 0.5069594890047802,
+            "precision_defined_n": 3,
+            "recall": 0.8805393176228257,
+            "recall_defined_n": 3,
+            "f1": 0.6431726511820276,
+            "f1_defined_n": 3
+          }
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E26": {
+        "id": "E26",
+        "panel": "performance|Pool|GATK-only",
+        "text": "Monopogen and Strelka2 have mean F1 0.875 and 0.738, a numerical difference of 13.7 percentage points. These are descriptive comparisons within the selected population.",
+        "values": {
+          "rows": [
+            {
+              "reference": "GATK-only",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9418113373781062,
+              "precision_defined_n": 3,
+              "recall": 0.8186601873411782,
+              "recall_defined_n": 3,
+              "f1": 0.8753639882778329,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Strelka2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.7061674554485681,
+              "precision_defined_n": 3,
+              "recall": 0.7742815057623855,
+              "recall_defined_n": 3,
+              "f1": 0.7382543202361456,
+              "f1_defined_n": 3
+            }
+          ],
+          "difference_pp": 13.710966804168734
+        },
+        "source": [
+          "E2"
+        ]
+      },
+      "E27": {
+        "id": "E27",
+        "panel": "performance|Pool|GATK-only",
+        "text": "Across 3 selected patients, scSNV ranges from F1 0.549 in P5_cSCC to 0.686 in P6_cSCC (13.8 percentage points). Patient-level values are retained alongside the cohort mean.",
+        "values": {
+          "low": {
+            "backend": "rtg",
+            "caller": "scSNV",
+            "eligible_calls": 272,
+            "eligible_truth": 304,
+            "evaluation_mode": "record-alt",
+            "f1": 0.548611111111111,
+            "fn": 146,
+            "fp": 114,
+            "level": "pool",
+            "mode": "reference",
+            "platform": "10x",
+            "precision": 0.5808823529411765,
+            "recall": 0.5197368421052632,
+            "reference_id": "GATK-only",
+            "sample": "P5_cSCC",
+            "tp_call": 158,
+            "tp_truth": 158,
+            "unit": "P5_cSCC"
+          },
+          "high": {
+            "backend": "rtg",
+            "caller": "scSNV",
+            "eligible_calls": 342,
+            "eligible_truth": 302,
+            "evaluation_mode": "record-alt",
+            "f1": 0.6863354037267081,
+            "fn": 81,
+            "fp": 121,
+            "level": "pool",
+            "mode": "reference",
+            "platform": "10x",
+            "precision": 0.6461988304093568,
+            "recall": 0.7317880794701986,
+            "reference_id": "GATK-only",
+            "sample": "P6_cSCC",
+            "tp_call": 221,
+            "tp_truth": 221,
+            "unit": "P6_cSCC"
+          },
+          "n": 3,
+          "range_pp": 13.772429261559704
+        },
+        "source": [
+          "E2"
+        ]
+      }
+    },
+    "tool_evidence": [
+      {
+        "tool": "query_results",
+        "arguments": {},
+        "result": {
+          "evidence_id": "E2",
+          "run_id": "report",
+          "scope": {
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "callers": [
+              "Freebayes",
+              "GATK",
+              "Monopogen",
+              "Samtools",
+              "Strelka2",
+              "Varscan2",
+              "cellsnp-lite",
+              "scSNV"
+            ],
+            "references": [
+              "GATK-only",
+              "GATK+FreeBayes"
+            ],
+            "cell_types": []
+          },
+          "source": "benchmark/results.json",
+          "source_sha256": "1d420cd3bfc9d9b53e6a2ba23be7239cee716ae83f23d09117daee65b3a9b4c7",
+          "valid_samples": 3,
+          "valid_units": 3,
+          "limitations": [
+            "Biallelic SNV record-ALT only",
+            "Descriptive results relative to supplied reference",
+            "No depth/VAF/annotation or causal evidence supplied"
+          ],
+          "per_sample": [
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_id": "GATK-only",
+              "precision": 0.8105263157894737,
+              "recall": 0.559322033898305,
+              "f1": 0.66189111747851,
+              "tp_call": 231,
+              "tp_truth": 231,
+              "fp": 54,
+              "fn": 182,
+              "eligible_calls": 285,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.775438596491228,
+              "recall": 0.5637755102040817,
+              "f1": 0.6528803545051699,
+              "tp_call": 221,
+              "tp_truth": 221,
+              "fp": 64,
+              "fn": 171,
+              "eligible_calls": 285,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_id": "GATK-only",
+              "precision": 0.3232169954476479,
+              "recall": 0.5157384987893463,
+              "f1": 0.39738805970149255,
+              "tp_call": 213,
+              "tp_truth": 213,
+              "fp": 446,
+              "fn": 200,
+              "eligible_calls": 659,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.30652503793626706,
+              "recall": 0.5153061224489796,
+              "f1": 0.384395813510942,
+              "tp_call": 202,
+              "tp_truth": 202,
+              "fp": 457,
+              "fn": 190,
+              "eligible_calls": 659,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_id": "GATK-only",
+              "precision": 0.6389684813753582,
+              "recall": 0.5399515738498789,
+              "f1": 0.5853018372703414,
+              "tp_call": 223,
+              "tp_truth": 223,
+              "fp": 126,
+              "fn": 190,
+              "eligible_calls": 349,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6074498567335244,
+              "recall": 0.5408163265306123,
+              "f1": 0.5721997300944669,
+              "tp_call": 212,
+              "tp_truth": 212,
+              "fp": 137,
+              "fn": 180,
+              "eligible_calls": 349,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_id": "GATK-only",
+              "precision": 0.7351598173515982,
+              "recall": 0.7796610169491526,
+              "f1": 0.7567567567567568,
+              "tp_call": 322,
+              "tp_truth": 322,
+              "fp": 116,
+              "fn": 91,
+              "eligible_calls": 438,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.7351598173515982,
+              "recall": 0.8214285714285714,
+              "f1": 0.7759036144578314,
+              "tp_call": 322,
+              "tp_truth": 322,
+              "fp": 116,
+              "fn": 70,
+              "eligible_calls": 438,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_id": "GATK-only",
+              "precision": 0.5558823529411765,
+              "recall": 0.9152542372881356,
+              "f1": 0.6916742909423604,
+              "tp_call": 378,
+              "tp_truth": 378,
+              "fp": 302,
+              "fn": 35,
+              "eligible_calls": 680,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.5308823529411765,
+              "recall": 0.9209183673469388,
+              "f1": 0.6735074626865671,
+              "tp_call": 361,
+              "tp_truth": 361,
+              "fp": 319,
+              "fn": 31,
+              "eligible_calls": 680,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_id": "GATK-only",
+              "precision": 0.7517401392111369,
+              "recall": 0.784503631961259,
+              "f1": 0.7677725118483413,
+              "tp_call": 324,
+              "tp_truth": 324,
+              "fp": 107,
+              "fn": 89,
+              "eligible_calls": 431,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.7146171693735499,
+              "recall": 0.7857142857142857,
+              "f1": 0.7484811664641556,
+              "tp_call": 308,
+              "tp_truth": 308,
+              "fp": 123,
+              "fn": 84,
+              "eligible_calls": 431,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_id": "GATK-only",
+              "precision": 0.9329608938547486,
+              "recall": 0.8087167070217918,
+              "f1": 0.8664072632944229,
+              "tp_call": 334,
+              "tp_truth": 334,
+              "fp": 24,
+              "fn": 79,
+              "eligible_calls": 358,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.8938547486033519,
+              "recall": 0.8163265306122449,
+              "f1": 0.8533333333333333,
+              "tp_call": 320,
+              "tp_truth": 320,
+              "fp": 38,
+              "fn": 72,
+              "eligible_calls": 358,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_id": "GATK-only",
+              "precision": 0.6402569593147751,
+              "recall": 0.7239709443099274,
+              "f1": 0.6795454545454545,
+              "tp_call": 299,
+              "tp_truth": 299,
+              "fp": 168,
+              "fn": 114,
+              "eligible_calls": 467,
+              "eligible_truth": 413
+            },
+            {
+              "sample": "P4_cSCC",
+              "unit": "P4_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6059957173447538,
+              "recall": 0.7219387755102041,
+              "f1": 0.6589057043073342,
+              "tp_call": 283,
+              "tp_truth": 283,
+              "fp": 184,
+              "fn": 109,
+              "eligible_calls": 467,
+              "eligible_truth": 392
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_id": "GATK-only",
+              "precision": 0.6359832635983264,
+              "recall": 0.5,
+              "f1": 0.5598526703499079,
+              "tp_call": 152,
+              "tp_truth": 152,
+              "fp": 87,
+              "fn": 152,
+              "eligible_calls": 239,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.5774058577405857,
+              "recall": 0.5,
+              "f1": 0.5359223300970873,
+              "tp_call": 138,
+              "tp_truth": 138,
+              "fp": 101,
+              "fn": 138,
+              "eligible_calls": 239,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_id": "GATK-only",
+              "precision": 0.3048780487804878,
+              "recall": 0.41118421052631576,
+              "f1": 0.350140056022409,
+              "tp_call": 125,
+              "tp_truth": 125,
+              "fp": 285,
+              "fn": 179,
+              "eligible_calls": 410,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.28536585365853656,
+              "recall": 0.42391304347826086,
+              "f1": 0.34110787172011664,
+              "tp_call": 117,
+              "tp_truth": 117,
+              "fp": 293,
+              "fn": 159,
+              "eligible_calls": 410,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_id": "GATK-only",
+              "precision": 0.5776173285198556,
+              "recall": 0.5263157894736842,
+              "f1": 0.5507745266781411,
+              "tp_call": 160,
+              "tp_truth": 160,
+              "fp": 117,
+              "fn": 144,
+              "eligible_calls": 277,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.5703971119133574,
+              "recall": 0.572463768115942,
+              "f1": 0.5714285714285714,
+              "tp_call": 158,
+              "tp_truth": 158,
+              "fp": 119,
+              "fn": 118,
+              "eligible_calls": 277,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_id": "GATK-only",
+              "precision": 0.6810631229235881,
+              "recall": 0.6743421052631579,
+              "f1": 0.6776859504132231,
+              "tp_call": 205,
+              "tp_truth": 205,
+              "fp": 96,
+              "fn": 99,
+              "eligible_calls": 301,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6810631229235881,
+              "recall": 0.7427536231884058,
+              "f1": 0.7105719237435009,
+              "tp_call": 205,
+              "tp_truth": 205,
+              "fp": 96,
+              "fn": 71,
+              "eligible_calls": 301,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_id": "GATK-only",
+              "precision": 0.44703770197486536,
+              "recall": 0.819078947368421,
+              "f1": 0.5783972125435539,
+              "tp_call": 249,
+              "tp_truth": 249,
+              "fp": 308,
+              "fn": 55,
+              "eligible_calls": 557,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.4272890484739677,
+              "recall": 0.8623188405797102,
+              "f1": 0.5714285714285714,
+              "tp_call": 238,
+              "tp_truth": 238,
+              "fp": 319,
+              "fn": 38,
+              "eligible_calls": 557,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_id": "GATK-only",
+              "precision": 0.6565349544072948,
+              "recall": 0.7105263157894737,
+              "f1": 0.6824644549763033,
+              "tp_call": 216,
+              "tp_truth": 216,
+              "fp": 113,
+              "fn": 88,
+              "eligible_calls": 329,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6382978723404256,
+              "recall": 0.7608695652173914,
+              "f1": 0.6942148760330579,
+              "tp_call": 210,
+              "tp_truth": 210,
+              "fp": 119,
+              "fn": 66,
+              "eligible_calls": 329,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_id": "GATK-only",
+              "precision": 0.9354838709677419,
+              "recall": 0.7631578947368421,
+              "f1": 0.8405797101449276,
+              "tp_call": 232,
+              "tp_truth": 232,
+              "fp": 16,
+              "fn": 72,
+              "eligible_calls": 248,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.8991935483870968,
+              "recall": 0.8079710144927537,
+              "f1": 0.8511450381679388,
+              "tp_call": 223,
+              "tp_truth": 223,
+              "fp": 25,
+              "fn": 53,
+              "eligible_calls": 248,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_id": "GATK-only",
+              "precision": 0.5808823529411765,
+              "recall": 0.5197368421052632,
+              "f1": 0.548611111111111,
+              "tp_call": 158,
+              "tp_truth": 158,
+              "fp": 114,
+              "fn": 146,
+              "eligible_calls": 272,
+              "eligible_truth": 304
+            },
+            {
+              "sample": "P5_cSCC",
+              "unit": "P5_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.5551470588235294,
+              "recall": 0.5471014492753623,
+              "f1": 0.551094890510949,
+              "tp_call": 151,
+              "tp_truth": 151,
+              "fp": 121,
+              "fn": 125,
+              "eligible_calls": 272,
+              "eligible_truth": 276
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_id": "GATK-only",
+              "precision": 0.6366782006920415,
+              "recall": 0.609271523178808,
+              "f1": 0.622673434856176,
+              "tp_call": 184,
+              "tp_truth": 184,
+              "fp": 105,
+              "fn": 118,
+              "eligible_calls": 289,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.629757785467128,
+              "recall": 0.6190476190476191,
+              "f1": 0.6243567753001715,
+              "tp_call": 182,
+              "tp_truth": 182,
+              "fp": 107,
+              "fn": 112,
+              "eligible_calls": 289,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_id": "GATK-only",
+              "precision": 0.3247011952191235,
+              "recall": 0.5397350993377483,
+              "f1": 0.4054726368159204,
+              "tp_call": 163,
+              "tp_truth": 163,
+              "fp": 339,
+              "fn": 139,
+              "eligible_calls": 502,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.3247011952191235,
+              "recall": 0.5544217687074829,
+              "f1": 0.4095477386934673,
+              "tp_call": 163,
+              "tp_truth": 163,
+              "fp": 339,
+              "fn": 131,
+              "eligible_calls": 502,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_id": "GATK-only",
+              "precision": 0.6232394366197183,
+              "recall": 0.5860927152317881,
+              "f1": 0.6040955631399317,
+              "tp_call": 177,
+              "tp_truth": 177,
+              "fp": 107,
+              "fn": 125,
+              "eligible_calls": 284,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6091549295774648,
+              "recall": 0.5884353741496599,
+              "f1": 0.5986159169550173,
+              "tp_call": 173,
+              "tp_truth": 173,
+              "fp": 111,
+              "fn": 121,
+              "eligible_calls": 284,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_id": "GATK-only",
+              "precision": 0.6693989071038251,
+              "recall": 0.8112582781456954,
+              "f1": 0.7335329341317365,
+              "tp_call": 245,
+              "tp_truth": 245,
+              "fp": 121,
+              "fn": 57,
+              "eligible_calls": 366,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6693989071038251,
+              "recall": 0.8333333333333334,
+              "f1": 0.7424242424242424,
+              "tp_call": 245,
+              "tp_truth": 245,
+              "fp": 121,
+              "fn": 49,
+              "eligible_calls": 366,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_id": "GATK-only",
+              "precision": 0.5179584120982986,
+              "recall": 0.9072847682119205,
+              "f1": 0.6594464500601683,
+              "tp_call": 274,
+              "tp_truth": 274,
+              "fp": 255,
+              "fn": 28,
+              "eligible_calls": 529,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.5066162570888468,
+              "recall": 0.9115646258503401,
+              "f1": 0.6512758201701092,
+              "tp_call": 268,
+              "tp_truth": 268,
+              "fp": 261,
+              "fn": 26,
+              "eligible_calls": 529,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_id": "GATK-only",
+              "precision": 0.7102272727272727,
+              "recall": 0.8278145695364238,
+              "f1": 0.764525993883792,
+              "tp_call": 250,
+              "tp_truth": 250,
+              "fp": 102,
+              "fn": 52,
+              "eligible_calls": 352,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6931818181818182,
+              "recall": 0.8299319727891157,
+              "f1": 0.7554179566563468,
+              "tp_call": 244,
+              "tp_truth": 244,
+              "fp": 108,
+              "fn": 50,
+              "eligible_calls": 352,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_id": "GATK-only",
+              "precision": 0.956989247311828,
+              "recall": 0.8841059602649006,
+              "f1": 0.919104991394148,
+              "tp_call": 267,
+              "tp_truth": 267,
+              "fp": 12,
+              "fn": 35,
+              "eligible_calls": 279,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.9354838709677419,
+              "recall": 0.8877551020408163,
+              "f1": 0.9109947643979057,
+              "tp_call": 261,
+              "tp_truth": 261,
+              "fp": 18,
+              "fn": 33,
+              "eligible_calls": 279,
+              "eligible_truth": 294
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_id": "GATK-only",
+              "precision": 0.6461988304093568,
+              "recall": 0.7317880794701986,
+              "f1": 0.6863354037267081,
+              "tp_call": 221,
+              "tp_truth": 221,
+              "fp": 121,
+              "fn": 81,
+              "eligible_calls": 342,
+              "eligible_truth": 302
+            },
+            {
+              "sample": "P6_cSCC",
+              "unit": "P6_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_id": "GATK+FreeBayes",
+              "precision": 0.6345029239766082,
+              "recall": 0.7380952380952381,
+              "f1": 0.6823899371069183,
+              "tp_call": 217,
+              "tp_truth": 217,
+              "fp": 125,
+              "fn": 77,
+              "eligible_calls": 342,
+              "eligible_truth": 294
+            }
+          ],
+          "summary": [
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Freebayes",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6952072824596703,
+              "precision_defined_n": 3,
+              "recall": 0.7991718426501034,
+              "recall_defined_n": 3,
+              "f1": 0.7429665935418582,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "GATK",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6608674132329806,
+              "precision_defined_n": 3,
+              "recall": 0.5609410430839002,
+              "recall_defined_n": 3,
+              "f1": 0.604386486634143,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9095107226527301,
+              "precision_defined_n": 3,
+              "recall": 0.8373508823819383,
+              "recall_defined_n": 3,
+              "f1": 0.8718243786330593,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Samtools",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.5956672994081155,
+              "precision_defined_n": 3,
+              "recall": 0.567238489598738,
+              "recall_defined_n": 3,
+              "f1": 0.5807480728260185,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Strelka2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6820322866319312,
+              "precision_defined_n": 3,
+              "recall": 0.7921719412402642,
+              "recall_defined_n": 3,
+              "f1": 0.73270466638452,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Varscan2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.48826255283466363,
+              "precision_defined_n": 3,
+              "recall": 0.8982672779256631,
+              "recall_defined_n": 3,
+              "f1": 0.6320706180950826,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "cellsnp-lite",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.30553069560464235,
+              "precision_defined_n": 3,
+              "recall": 0.4978803115449078,
+              "recall_defined_n": 3,
+              "f1": 0.37835047464150867,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "scSNV",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.5985485667149638,
+              "precision_defined_n": 3,
+              "recall": 0.6690451542936016,
+              "recall_defined_n": 3,
+              "f1": 0.6307968439750672,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Freebayes",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6952072824596703,
+              "precision_defined_n": 3,
+              "recall": 0.7550871334526686,
+              "recall_defined_n": 3,
+              "f1": 0.7226585471005721,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "GATK",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6943959266932804,
+              "precision_defined_n": 3,
+              "recall": 0.5561978523590376,
+              "recall_defined_n": 3,
+              "f1": 0.6148057408948646,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9418113373781062,
+              "precision_defined_n": 3,
+              "recall": 0.8186601873411782,
+              "recall_defined_n": 3,
+              "f1": 0.8753639882778329,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Samtools",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6132750821716441,
+              "precision_defined_n": 3,
+              "recall": 0.5507866928517837,
+              "recall_defined_n": 3,
+              "f1": 0.5800573090294714,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Strelka2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.7061674554485681,
+              "precision_defined_n": 3,
+              "recall": 0.7742815057623855,
+              "recall_defined_n": 3,
+              "f1": 0.7382543202361456,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Varscan2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.5069594890047802,
+              "precision_defined_n": 3,
+              "recall": 0.8805393176228257,
+              "recall_defined_n": 3,
+              "f1": 0.6431726511820276,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "cellsnp-lite",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.31759874648241976,
+              "precision_defined_n": 3,
+              "recall": 0.48888593621780346,
+              "recall_defined_n": 3,
+              "f1": 0.3843335841799407,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "scSNV",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6224460475551028,
+              "precision_defined_n": 3,
+              "recall": 0.6584986219617964,
+              "recall_defined_n": 3,
+              "f1": 0.6381639897944246,
+              "f1_defined_n": 3
+            }
+          ],
+          "ranking_checks": [
+            {
+              "cell_type": null,
+              "reference": "GATK+FreeBayes",
+              "ranking_applicable": true
+            },
+            {
+              "cell_type": null,
+              "reference": "GATK-only",
+              "ranking_applicable": true
+            }
+          ],
+          "aggregation": "Arithmetic means of defined per-sample values"
+        }
+      },
+      {
+        "tool": "query_concordance",
+        "arguments": {},
+        "result": {
+          "evidence_id": "E3",
+          "run_id": "report",
+          "scope": {
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "callers": [
+              "Freebayes",
+              "GATK",
+              "Monopogen",
+              "Samtools",
+              "Strelka2",
+              "Varscan2",
+              "cellsnp-lite",
+              "scSNV"
+            ],
+            "references": [
+              "GATK-only",
+              "GATK+FreeBayes"
+            ],
+            "cell_types": []
+          },
+          "source": "benchmark/results.json",
+          "source_sha256": "1d420cd3bfc9d9b53e6a2ba23be7239cee716ae83f23d09117daee65b3a9b4c7",
+          "valid_samples": 3,
+          "valid_units": 3,
+          "limitations": [
+            "Biallelic SNV record-ALT only",
+            "Descriptive results relative to supplied reference",
+            "No depth/VAF/annotation or causal evidence supplied"
+          ],
+          "per_sample": [
+            {
+              "caller_a": "GATK",
+              "caller_b": "cellsnp-lite",
+              "intersection": 226,
+              "jaccard": 0.3147632311977716,
+              "level": "pool",
+              "only_a": 59,
+              "only_b": 433,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 718,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Samtools",
+              "intersection": 113,
+              "jaccard": 0.21689059500959693,
+              "level": "pool",
+              "only_a": 172,
+              "only_b": 236,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 521,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Freebayes",
+              "intersection": 233,
+              "jaccard": 0.47551020408163264,
+              "level": "pool",
+              "only_a": 52,
+              "only_b": 205,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 490,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Varscan2",
+              "intersection": 253,
+              "jaccard": 0.3553370786516854,
+              "level": "pool",
+              "only_a": 32,
+              "only_b": 427,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 712,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Strelka2",
+              "intersection": 229,
+              "jaccard": 0.4702258726899384,
+              "level": "pool",
+              "only_a": 56,
+              "only_b": 202,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 487,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Monopogen",
+              "intersection": 200,
+              "jaccard": 0.45146726862302483,
+              "level": "pool",
+              "only_a": 85,
+              "only_b": 158,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 443,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "scSNV",
+              "intersection": 209,
+              "jaccard": 0.3848987108655617,
+              "level": "pool",
+              "only_a": 76,
+              "only_b": 258,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 543,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Samtools",
+              "intersection": 123,
+              "jaccard": 0.13898305084745763,
+              "level": "pool",
+              "only_a": 536,
+              "only_b": 226,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 885,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Freebayes",
+              "intersection": 247,
+              "jaccard": 0.29058823529411765,
+              "level": "pool",
+              "only_a": 412,
+              "only_b": 191,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 850,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Varscan2",
+              "intersection": 374,
+              "jaccard": 0.38756476683937824,
+              "level": "pool",
+              "only_a": 285,
+              "only_b": 306,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 965,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Strelka2",
+              "intersection": 240,
+              "jaccard": 0.2823529411764706,
+              "level": "pool",
+              "only_a": 419,
+              "only_b": 191,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 850,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Monopogen",
+              "intersection": 187,
+              "jaccard": 0.2253012048192771,
+              "level": "pool",
+              "only_a": 472,
+              "only_b": 171,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 830,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "scSNV",
+              "intersection": 262,
+              "jaccard": 0.30324074074074076,
+              "level": "pool",
+              "only_a": 397,
+              "only_b": 205,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 864,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Freebayes",
+              "intersection": 267,
+              "jaccard": 0.5134615384615384,
+              "level": "pool",
+              "only_a": 82,
+              "only_b": 171,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 520,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Varscan2",
+              "intersection": 349,
+              "jaccard": 0.513235294117647,
+              "level": "pool",
+              "only_a": 0,
+              "only_b": 331,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 680,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Strelka2",
+              "intersection": 276,
+              "jaccard": 0.5476190476190477,
+              "level": "pool",
+              "only_a": 73,
+              "only_b": 155,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 504,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Monopogen",
+              "intersection": 220,
+              "jaccard": 0.4517453798767967,
+              "level": "pool",
+              "only_a": 129,
+              "only_b": 138,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 487,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "scSNV",
+              "intersection": 211,
+              "jaccard": 0.3487603305785124,
+              "level": "pool",
+              "only_a": 138,
+              "only_b": 256,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 605,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Varscan2",
+              "intersection": 422,
+              "jaccard": 0.6063218390804598,
+              "level": "pool",
+              "only_a": 16,
+              "only_b": 258,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 696,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Strelka2",
+              "intersection": 386,
+              "jaccard": 0.7991718426501035,
+              "level": "pool",
+              "only_a": 52,
+              "only_b": 45,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 483,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Monopogen",
+              "intersection": 304,
+              "jaccard": 0.6178861788617886,
+              "level": "pool",
+              "only_a": 134,
+              "only_b": 54,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 492,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "scSNV",
+              "intersection": 307,
+              "jaccard": 0.5133779264214047,
+              "level": "pool",
+              "only_a": 131,
+              "only_b": 160,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 598,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "Strelka2",
+              "intersection": 419,
+              "jaccard": 0.6054913294797688,
+              "level": "pool",
+              "only_a": 261,
+              "only_b": 12,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 692,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "Monopogen",
+              "intersection": 347,
+              "jaccard": 0.5021707670043415,
+              "level": "pool",
+              "only_a": 333,
+              "only_b": 11,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 691,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "scSNV",
+              "intersection": 370,
+              "jaccard": 0.47619047619047616,
+              "level": "pool",
+              "only_a": 310,
+              "only_b": 97,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 777,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Strelka2",
+              "caller_b": "Monopogen",
+              "intersection": 309,
+              "jaccard": 0.64375,
+              "level": "pool",
+              "only_a": 122,
+              "only_b": 49,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 480,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Strelka2",
+              "caller_b": "scSNV",
+              "intersection": 308,
+              "jaccard": 0.5220338983050847,
+              "level": "pool",
+              "only_a": 123,
+              "only_b": 159,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 590,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "Monopogen",
+              "caller_b": "scSNV",
+              "intersection": 285,
+              "jaccard": 0.5277777777777778,
+              "level": "pool",
+              "only_a": 73,
+              "only_b": 182,
+              "platform": "10x",
+              "sample": "P4_cSCC",
+              "union": 540,
+              "unit": "P4_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "cellsnp-lite",
+              "intersection": 136,
+              "jaccard": 0.2651072124756335,
+              "level": "pool",
+              "only_a": 103,
+              "only_b": 274,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 513,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Samtools",
+              "intersection": 88,
+              "jaccard": 0.205607476635514,
+              "level": "pool",
+              "only_a": 151,
+              "only_b": 189,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 428,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Freebayes",
+              "intersection": 154,
+              "jaccard": 0.39896373056994816,
+              "level": "pool",
+              "only_a": 85,
+              "only_b": 147,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 386,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Varscan2",
+              "intersection": 193,
+              "jaccard": 0.3200663349917081,
+              "level": "pool",
+              "only_a": 46,
+              "only_b": 364,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 603,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Strelka2",
+              "intersection": 170,
+              "jaccard": 0.4271356783919598,
+              "level": "pool",
+              "only_a": 69,
+              "only_b": 159,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 398,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Monopogen",
+              "intersection": 129,
+              "jaccard": 0.36033519553072624,
+              "level": "pool",
+              "only_a": 110,
+              "only_b": 119,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 358,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "scSNV",
+              "intersection": 123,
+              "jaccard": 0.3170103092783505,
+              "level": "pool",
+              "only_a": 116,
+              "only_b": 149,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 388,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Samtools",
+              "intersection": 86,
+              "jaccard": 0.14309484193011648,
+              "level": "pool",
+              "only_a": 324,
+              "only_b": 191,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 601,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Freebayes",
+              "intersection": 139,
+              "jaccard": 0.243006993006993,
+              "level": "pool",
+              "only_a": 271,
+              "only_b": 162,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 572,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Varscan2",
+              "intersection": 235,
+              "jaccard": 0.32103825136612024,
+              "level": "pool",
+              "only_a": 175,
+              "only_b": 322,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 732,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Strelka2",
+              "intersection": 154,
+              "jaccard": 0.26324786324786326,
+              "level": "pool",
+              "only_a": 256,
+              "only_b": 175,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 585,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Monopogen",
+              "intersection": 106,
+              "jaccard": 0.19202898550724637,
+              "level": "pool",
+              "only_a": 304,
+              "only_b": 142,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 552,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "scSNV",
+              "intersection": 167,
+              "jaccard": 0.32427184466019415,
+              "level": "pool",
+              "only_a": 243,
+              "only_b": 105,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 515,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Freebayes",
+              "intersection": 193,
+              "jaccard": 0.5012987012987012,
+              "level": "pool",
+              "only_a": 84,
+              "only_b": 108,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 385,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Varscan2",
+              "intersection": 277,
+              "jaccard": 0.49730700179533216,
+              "level": "pool",
+              "only_a": 0,
+              "only_b": 280,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 557,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Strelka2",
+              "intersection": 211,
+              "jaccard": 0.5341772151898734,
+              "level": "pool",
+              "only_a": 66,
+              "only_b": 118,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 395,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Monopogen",
+              "intersection": 162,
+              "jaccard": 0.4462809917355372,
+              "level": "pool",
+              "only_a": 115,
+              "only_b": 86,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 363,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "scSNV",
+              "intersection": 119,
+              "jaccard": 0.27674418604651163,
+              "level": "pool",
+              "only_a": 158,
+              "only_b": 153,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 430,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Varscan2",
+              "intersection": 289,
+              "jaccard": 0.507908611599297,
+              "level": "pool",
+              "only_a": 12,
+              "only_b": 268,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 569,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Strelka2",
+              "intersection": 260,
+              "jaccard": 0.7027027027027027,
+              "level": "pool",
+              "only_a": 41,
+              "only_b": 69,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 370,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Monopogen",
+              "intersection": 195,
+              "jaccard": 0.5508474576271186,
+              "level": "pool",
+              "only_a": 106,
+              "only_b": 53,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 354,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "scSNV",
+              "intersection": 151,
+              "jaccard": 0.3578199052132701,
+              "level": "pool",
+              "only_a": 150,
+              "only_b": 121,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 422,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "Strelka2",
+              "intersection": 307,
+              "jaccard": 0.5302245250431779,
+              "level": "pool",
+              "only_a": 250,
+              "only_b": 22,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 579,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "Monopogen",
+              "intersection": 233,
+              "jaccard": 0.40734265734265734,
+              "level": "pool",
+              "only_a": 324,
+              "only_b": 15,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 572,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "scSNV",
+              "intersection": 206,
+              "jaccard": 0.3306581059390048,
+              "level": "pool",
+              "only_a": 351,
+              "only_b": 66,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 623,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Strelka2",
+              "caller_b": "Monopogen",
+              "intersection": 207,
+              "jaccard": 0.5594594594594594,
+              "level": "pool",
+              "only_a": 122,
+              "only_b": 41,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 370,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Strelka2",
+              "caller_b": "scSNV",
+              "intersection": 168,
+              "jaccard": 0.38799076212471134,
+              "level": "pool",
+              "only_a": 161,
+              "only_b": 104,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 433,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "Monopogen",
+              "caller_b": "scSNV",
+              "intersection": 150,
+              "jaccard": 0.40540540540540543,
+              "level": "pool",
+              "only_a": 98,
+              "only_b": 122,
+              "platform": "10x",
+              "sample": "P5_cSCC",
+              "union": 370,
+              "unit": "P5_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "cellsnp-lite",
+              "intersection": 186,
+              "jaccard": 0.3074380165289256,
+              "level": "pool",
+              "only_a": 103,
+              "only_b": 316,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 605,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Samtools",
+              "intersection": 106,
+              "jaccard": 0.22698072805139186,
+              "level": "pool",
+              "only_a": 183,
+              "only_b": 178,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 467,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Freebayes",
+              "intersection": 204,
+              "jaccard": 0.4523281596452328,
+              "level": "pool",
+              "only_a": 85,
+              "only_b": 162,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 451,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Varscan2",
+              "intersection": 222,
+              "jaccard": 0.3724832214765101,
+              "level": "pool",
+              "only_a": 67,
+              "only_b": 307,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 596,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Strelka2",
+              "intersection": 198,
+              "jaccard": 0.4469525959367946,
+              "level": "pool",
+              "only_a": 91,
+              "only_b": 154,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 443,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "Monopogen",
+              "intersection": 169,
+              "jaccard": 0.42355889724310775,
+              "level": "pool",
+              "only_a": 120,
+              "only_b": 110,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 399,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "GATK",
+              "caller_b": "scSNV",
+              "intersection": 165,
+              "jaccard": 0.3540772532188841,
+              "level": "pool",
+              "only_a": 124,
+              "only_b": 177,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 466,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Samtools",
+              "intersection": 108,
+              "jaccard": 0.1592920353982301,
+              "level": "pool",
+              "only_a": 394,
+              "only_b": 176,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 678,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Freebayes",
+              "intersection": 207,
+              "jaccard": 0.31316187594553707,
+              "level": "pool",
+              "only_a": 295,
+              "only_b": 159,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 661,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Varscan2",
+              "intersection": 277,
+              "jaccard": 0.3673740053050398,
+              "level": "pool",
+              "only_a": 225,
+              "only_b": 252,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 754,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Strelka2",
+              "intersection": 184,
+              "jaccard": 0.2746268656716418,
+              "level": "pool",
+              "only_a": 318,
+              "only_b": 168,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 670,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Monopogen",
+              "intersection": 151,
+              "jaccard": 0.2396825396825397,
+              "level": "pool",
+              "only_a": 351,
+              "only_b": 128,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 630,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "cellsnp-lite",
+              "caller_b": "scSNV",
+              "intersection": 218,
+              "jaccard": 0.34824281150159747,
+              "level": "pool",
+              "only_a": 284,
+              "only_b": 124,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 626,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Freebayes",
+              "intersection": 227,
+              "jaccard": 0.5366430260047281,
+              "level": "pool",
+              "only_a": 57,
+              "only_b": 139,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 423,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Varscan2",
+              "intersection": 284,
+              "jaccard": 0.5368620037807184,
+              "level": "pool",
+              "only_a": 0,
+              "only_b": 245,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 529,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Strelka2",
+              "intersection": 232,
+              "jaccard": 0.5742574257425742,
+              "level": "pool",
+              "only_a": 52,
+              "only_b": 120,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 404,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "Monopogen",
+              "intersection": 181,
+              "jaccard": 0.4738219895287958,
+              "level": "pool",
+              "only_a": 103,
+              "only_b": 98,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 382,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Samtools",
+              "caller_b": "scSNV",
+              "intersection": 149,
+              "jaccard": 0.31236897274633124,
+              "level": "pool",
+              "only_a": 135,
+              "only_b": 193,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 477,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Varscan2",
+              "intersection": 342,
+              "jaccard": 0.6184448462929476,
+              "level": "pool",
+              "only_a": 24,
+              "only_b": 187,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 553,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Strelka2",
+              "intersection": 305,
+              "jaccard": 0.738498789346247,
+              "level": "pool",
+              "only_a": 61,
+              "only_b": 47,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 413,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "Monopogen",
+              "intersection": 239,
+              "jaccard": 0.5886699507389163,
+              "level": "pool",
+              "only_a": 127,
+              "only_b": 40,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 406,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Freebayes",
+              "caller_b": "scSNV",
+              "intersection": 228,
+              "jaccard": 0.475,
+              "level": "pool",
+              "only_a": 138,
+              "only_b": 114,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 480,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "Strelka2",
+              "intersection": 337,
+              "jaccard": 0.6194852941176471,
+              "level": "pool",
+              "only_a": 192,
+              "only_b": 15,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 544,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "Monopogen",
+              "intersection": 267,
+              "jaccard": 0.49353049907578556,
+              "level": "pool",
+              "only_a": 262,
+              "only_b": 12,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 541,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Varscan2",
+              "caller_b": "scSNV",
+              "intersection": 267,
+              "jaccard": 0.4420529801324503,
+              "level": "pool",
+              "only_a": 262,
+              "only_b": 75,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 604,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Strelka2",
+              "caller_b": "Monopogen",
+              "intersection": 248,
+              "jaccard": 0.6475195822454308,
+              "level": "pool",
+              "only_a": 104,
+              "only_b": 31,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 383,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Strelka2",
+              "caller_b": "scSNV",
+              "intersection": 219,
+              "jaccard": 0.4610526315789474,
+              "level": "pool",
+              "only_a": 133,
+              "only_b": 123,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 475,
+              "unit": "P6_cSCC"
+            },
+            {
+              "caller_a": "Monopogen",
+              "caller_b": "scSNV",
+              "intersection": 215,
+              "jaccard": 0.5295566502463054,
+              "level": "pool",
+              "only_a": 64,
+              "only_b": 127,
+              "platform": "10x",
+              "sample": "P6_cSCC",
+              "union": 406,
+              "unit": "P6_cSCC"
+            }
+          ],
+          "summary": [
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "cellsnp-lite",
+              "mean_jaccard": 0.29576948673411024,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "Samtools",
+              "mean_jaccard": 0.2164929332321676,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "Freebayes",
+              "mean_jaccard": 0.4422673647656046,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "Varscan2",
+              "mean_jaccard": 0.3492955450399679,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "Strelka2",
+              "mean_jaccard": 0.4481047156728976,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "Monopogen",
+              "mean_jaccard": 0.4117871204656196,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "GATK",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.3519954244542654,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Samtools",
+              "mean_jaccard": 0.14712330939193474,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Freebayes",
+              "mean_jaccard": 0.28225236808221593,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Varscan2",
+              "mean_jaccard": 0.3586590078368461,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Strelka2",
+              "mean_jaccard": 0.2734092233653252,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "cellsnp-lite",
+              "caller_b": "Monopogen",
+              "mean_jaccard": 0.21900424333635438,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "cellsnp-lite",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.3252517989675108,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Samtools",
+              "caller_b": "Freebayes",
+              "mean_jaccard": 0.5171344219216559,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Samtools",
+              "caller_b": "Varscan2",
+              "mean_jaccard": 0.5158014332312325,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Samtools",
+              "caller_b": "Strelka2",
+              "mean_jaccard": 0.5520178961838318,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Samtools",
+              "caller_b": "Monopogen",
+              "mean_jaccard": 0.4572827870470432,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Samtools",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.31262449645711843,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Freebayes",
+              "caller_b": "Varscan2",
+              "mean_jaccard": 0.5775584323242348,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Freebayes",
+              "caller_b": "Strelka2",
+              "mean_jaccard": 0.7467911115663511,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Freebayes",
+              "caller_b": "Monopogen",
+              "mean_jaccard": 0.5858011957426078,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Freebayes",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.4487326105448916,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Varscan2",
+              "caller_b": "Strelka2",
+              "mean_jaccard": 0.5850670495468645,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Varscan2",
+              "caller_b": "Monopogen",
+              "mean_jaccard": 0.46768130780759476,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Varscan2",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.4163005207539771,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Strelka2",
+              "caller_b": "Monopogen",
+              "mean_jaccard": 0.6169096805682968,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Strelka2",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.4570257640029145,
+              "valid_samples": 3
+            },
+            {
+              "cell_type": null,
+              "caller_a": "Monopogen",
+              "caller_b": "scSNV",
+              "mean_jaccard": 0.48757994447649616,
+              "valid_samples": 3
+            }
+          ],
+          "note": "Exact saved SNV allele-set agreement; no pooling across patients"
+        }
+      },
+      {
+        "tool": "compare_results",
+        "arguments": {
+          "dimension": "references"
+        },
+        "result": {
+          "evidence_id": "E4",
+          "run_id": "report",
+          "scope": {
+            "samples": [
+              "P4_cSCC",
+              "P5_cSCC",
+              "P6_cSCC"
+            ],
+            "callers": [
+              "Freebayes",
+              "GATK",
+              "Monopogen",
+              "Samtools",
+              "Strelka2",
+              "Varscan2",
+              "cellsnp-lite",
+              "scSNV"
+            ],
+            "references": [
+              "GATK-only",
+              "GATK+FreeBayes"
+            ],
+            "cell_types": []
+          },
+          "source": "benchmark/results.json",
+          "source_sha256": "1d420cd3bfc9d9b53e6a2ba23be7239cee716ae83f23d09117daee65b3a9b4c7",
+          "valid_samples": 3,
+          "valid_units": 3,
+          "limitations": [
+            "Biallelic SNV record-ALT only",
+            "Descriptive results relative to supplied reference",
+            "No depth/VAF/annotation or causal evidence supplied"
+          ],
+          "comparison": "paired selected reference sets",
+          "reference_a": "GATK-only",
+          "reference_b": "GATK+FreeBayes",
+          "direction": "GATK+FreeBayes minus GATK-only",
+          "reference_pair_applicable": true,
+          "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+          "paired_rows": [
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -3.508771929824561,
+              "delta_recall_pp": 0.4453476305776638,
+              "delta_f1_pp": -0.9010762973340136
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.6691957511380862,
+              "delta_recall_pp": -0.04323763403667469,
+              "delta_f1_pp": -1.299224619055056
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -3.151862464183386,
+              "delta_recall_pp": 0.08647526807333827,
+              "delta_f1_pp": -1.3102107175874456
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": 0.0,
+              "delta_recall_pp": 4.176755447941883,
+              "delta_f1_pp": 1.9146857701074604
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -2.500000000000002,
+              "delta_recall_pp": 0.5664130058803174,
+              "delta_f1_pp": -1.81668282557933
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -3.7122969837587005,
+              "delta_recall_pp": 0.1210653753026647,
+              "delta_f1_pp": -1.9291345384185643
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -3.9106145251396662,
+              "delta_recall_pp": 0.7609823590453146,
+              "delta_f1_pp": -1.307392996108958
+            },
+            {
+              "sample": "P4_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -3.426124197002134,
+              "delta_recall_pp": -0.2032168799723233,
+              "delta_f1_pp": -2.063975023812026
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -5.857740585774063,
+              "delta_recall_pp": 0.0,
+              "delta_f1_pp": -2.393034025282059
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.9512195121951237,
+              "delta_recall_pp": 1.2728832951945102,
+              "delta_f1_pp": -0.9032184302292356
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -0.7220216606498187,
+              "delta_recall_pp": 4.614797864225784,
+              "delta_f1_pp": 2.065404475043031
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": 0.0,
+              "delta_recall_pp": 6.841151792524791,
+              "delta_f1_pp": 3.2885973330277762
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.9748653500897662,
+              "delta_recall_pp": 4.323989321128918,
+              "delta_f1_pp": -0.6968641114982521
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.8237082066869248,
+              "delta_recall_pp": 5.034324942791768,
+              "delta_f1_pp": 1.1750421056754612
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -3.629032258064513,
+              "delta_recall_pp": 4.481311975591151,
+              "delta_f1_pp": 1.0565328023011245
+            },
+            {
+              "sample": "P5_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -2.573529411764708,
+              "delta_recall_pp": 2.7364607170099142,
+              "delta_f1_pp": 0.24837793998379043
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "GATK",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -0.692041522491349,
+              "delta_recall_pp": 0.9776095868811119,
+              "delta_f1_pp": 0.16833404439955402
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": 0.0,
+              "delta_recall_pp": 1.4686669369734617,
+              "delta_f1_pp": 0.4075101877546894
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Samtools",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.4084507042253502,
+              "delta_recall_pp": 0.2342658917871776,
+              "delta_f1_pp": -0.5479646184914477
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Freebayes",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": 0.0,
+              "delta_recall_pp": 2.207505518763797,
+              "delta_f1_pp": 0.8891308292505951
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Varscan2",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.1342155009451793,
+              "delta_recall_pp": 0.42798576384196485,
+              "delta_f1_pp": -0.8170629890059122
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Strelka2",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.7045454545454475,
+              "delta_recall_pp": 0.21174032526918296,
+              "delta_f1_pp": -0.9108037227445243
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "Monopogen",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -2.1505376344086113,
+              "delta_recall_pp": 0.36491417759156874,
+              "delta_f1_pp": -0.8110226996242309
+            },
+            {
+              "sample": "P6_cSCC",
+              "cell_type": null,
+              "caller": "scSNV",
+              "reference_a": "GATK-only",
+              "reference_b": "GATK+FreeBayes",
+              "direction": "GATK+FreeBayes minus GATK-only",
+              "reference_pair_applicable": true,
+              "reference_pair_rule": "Second selected reference minus first; otherwise manifest declaration order. Select exactly two references for a paired contrast.",
+              "delta_precision_pp": -1.1695906432748537,
+              "delta_recall_pp": 0.63071586250395,
+              "delta_f1_pp": -0.39454666197897836
+            }
+          ],
+          "mean_deltas_pp": [
+            {
+              "cell_type": null,
+              "caller": "Freebayes",
+              "delta_precision_pp": 0.0,
+              "delta_recall_pp": 4.408470919743491,
+              "delta_f1_pp": 2.0308046441286103
+            },
+            {
+              "cell_type": null,
+              "caller": "GATK",
+              "delta_precision_pp": -3.352851346029991,
+              "delta_recall_pp": 0.47431907248625854,
+              "delta_f1_pp": -1.0419254260721729
+            },
+            {
+              "cell_type": null,
+              "caller": "Monopogen",
+              "delta_precision_pp": -3.230061472537597,
+              "delta_recall_pp": 1.8690695040760115,
+              "delta_f1_pp": -0.35396096447735487
+            },
+            {
+              "cell_type": null,
+              "caller": "Samtools",
+              "delta_precision_pp": -1.7607782763528517,
+              "delta_recall_pp": 1.6451796746954332,
+              "delta_f1_pp": 0.06907637965471262
+            },
+            {
+              "cell_type": null,
+              "caller": "Strelka2",
+              "delta_precision_pp": -2.413516881663691,
+              "delta_recall_pp": 1.7890435477878721,
+              "delta_f1_pp": -0.5549653851625425
+            },
+            {
+              "cell_type": null,
+              "caller": "Varscan2",
+              "delta_precision_pp": -1.8696936170116494,
+              "delta_recall_pp": 1.7727960302837336,
+              "delta_f1_pp": -1.110203308694498
+            },
+            {
+              "cell_type": null,
+              "caller": "cellsnp-lite",
+              "delta_precision_pp": -1.2068050877777365,
+              "delta_recall_pp": 0.8994375327104324,
+              "delta_f1_pp": -0.5983109538432008
+            },
+            {
+              "cell_type": null,
+              "caller": "scSNV",
+              "delta_precision_pp": -2.3897480840138985,
+              "delta_recall_pp": 1.0546532331805136,
+              "delta_f1_pp": -0.7367145819357379
+            }
+          ],
+          "paired_samples": 3,
+          "summary": [
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Freebayes",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6952072824596703,
+              "precision_defined_n": 3,
+              "recall": 0.7991718426501034,
+              "recall_defined_n": 3,
+              "f1": 0.7429665935418582,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "GATK",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6608674132329806,
+              "precision_defined_n": 3,
+              "recall": 0.5609410430839002,
+              "recall_defined_n": 3,
+              "f1": 0.604386486634143,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9095107226527301,
+              "precision_defined_n": 3,
+              "recall": 0.8373508823819383,
+              "recall_defined_n": 3,
+              "f1": 0.8718243786330593,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Samtools",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.5956672994081155,
+              "precision_defined_n": 3,
+              "recall": 0.567238489598738,
+              "recall_defined_n": 3,
+              "f1": 0.5807480728260185,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Strelka2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6820322866319312,
+              "precision_defined_n": 3,
+              "recall": 0.7921719412402642,
+              "recall_defined_n": 3,
+              "f1": 0.73270466638452,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "Varscan2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.48826255283466363,
+              "precision_defined_n": 3,
+              "recall": 0.8982672779256631,
+              "recall_defined_n": 3,
+              "f1": 0.6320706180950826,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "cellsnp-lite",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.30553069560464235,
+              "precision_defined_n": 3,
+              "recall": 0.4978803115449078,
+              "recall_defined_n": 3,
+              "f1": 0.37835047464150867,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK+FreeBayes",
+              "caller": "scSNV",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.5985485667149638,
+              "precision_defined_n": 3,
+              "recall": 0.6690451542936016,
+              "recall_defined_n": 3,
+              "f1": 0.6307968439750672,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Freebayes",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6952072824596703,
+              "precision_defined_n": 3,
+              "recall": 0.7550871334526686,
+              "recall_defined_n": 3,
+              "f1": 0.7226585471005721,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "GATK",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6943959266932804,
+              "precision_defined_n": 3,
+              "recall": 0.5561978523590376,
+              "recall_defined_n": 3,
+              "f1": 0.6148057408948646,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Monopogen",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.9418113373781062,
+              "precision_defined_n": 3,
+              "recall": 0.8186601873411782,
+              "recall_defined_n": 3,
+              "f1": 0.8753639882778329,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Samtools",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6132750821716441,
+              "precision_defined_n": 3,
+              "recall": 0.5507866928517837,
+              "recall_defined_n": 3,
+              "f1": 0.5800573090294714,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Strelka2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.7061674554485681,
+              "precision_defined_n": 3,
+              "recall": 0.7742815057623855,
+              "recall_defined_n": 3,
+              "f1": 0.7382543202361456,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "Varscan2",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.5069594890047802,
+              "precision_defined_n": 3,
+              "recall": 0.8805393176228257,
+              "recall_defined_n": 3,
+              "f1": 0.6431726511820276,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "cellsnp-lite",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.31759874648241976,
+              "precision_defined_n": 3,
+              "recall": 0.48888593621780346,
+              "recall_defined_n": 3,
+              "f1": 0.3843335841799407,
+              "f1_defined_n": 3
+            },
+            {
+              "reference": "GATK-only",
+              "caller": "scSNV",
+              "samples": [
+                "P4_cSCC",
+                "P5_cSCC",
+                "P6_cSCC"
+              ],
+              "N": 3,
+              "precision": 0.6224460475551028,
+              "precision_defined_n": 3,
+              "recall": 0.6584986219617964,
+              "recall_defined_n": 3,
+              "f1": 0.6381639897944246,
+              "f1_defined_n": 3
+            }
+          ],
+          "missing_pairs": "Only complete saved pairs are included; omitted samples must not be assumed zero"
+        }
+      }
+    ],
+    "scientific_hashes": {
+      "tables/performance_GATK+FreeBayes.tsv": "ed4ec0eb29f069da08c2cb308e4f08a4d072356b82e2508cd20512a15866a130",
+      "tables/delta_median_IQR.tsv": "b3fd67804bd245ee094e65bfaf0f9760eef873881508d2efbbd391b3136df365",
+      "tables/GATK-only_jitter.tsv": "e8fa461a2c0286016addaae6771c717f6e1dfc1ef834bf1bc5948bcd21ca030c",
+      "tables/jaccard_by_sample.tsv": "7ea7915fca416d94b297a3f932655769a476d883468dc8e438d239a341fd512f",
+      "tables/variant_counts.tsv": "80c806ae525f3867d2cc337cc8b081f6ea79b5749a3cc1f12ce745aa8964b23f",
+      "tables/performance.tsv": "7faff2809c26e63d16e41fcdf4b151b4afc64afb520cdee2c34284ebbcde8519",
+      "tables/GATK+FreeBayes_jitter.tsv": "5c6d962ecf9e8fb026644c19746e3842fff8d0bb26b04197953cd50a97b86505",
+      "tables/missing_evaluations.tsv": "f7397b2daa4756cd4d16f4d1e40a7169350d279376ae2eef020ece22359617a7",
+      "tables/performance_GATK-only.tsv": "53b30c8e29383ef4204ff3b89ffd29f0323465f843a6c128a80a84c17aed0463",
+      "tables/per_sample_ranks.tsv": "c383c454dad0330777c97393dd2fb5d3f070ec6108f4ffec2d0c91c760d85164",
+      "tables/plot_performance.tsv": "9df06ca6c88b3d28f40e72808645e67133ba023189318ea222e6be787d107eec",
+      "tables/reference_sensitivity.tsv": "06853530e21d21c2fd37ad0584ca62532c28dc9664c89b911a1f12901efb445d",
+      "tables/plot_ranks.tsv": "c383c454dad0330777c97393dd2fb5d3f070ec6108f4ffec2d0c91c760d85164",
+      "tables/summaries.tsv": "5f183c47df862befb5cb9bea38871f28f5336b5e2ad43875bf3d42b012adaedb",
+      "tables/input_checks.tsv": "517a1157990e9b5adab7f89708dd3ffa0a08e334182bf001ba5c7e59f4bd0356",
+      "tables/jaccard_mean.tsv": "80d224391d851a58c2d500aa09f8eb3dc86cfc71108c82e588ace2d8fdcf589e",
+      "tables/plot_sensitivity.tsv": "c077da425387724c877bb470b12ac7b6b0a57c960813cb7402a218af43259440",
+      "figures/jaccard_mean.png": "45a98a0c14e0d80df7cb559271e30ad1479143ea7ac377905892f4d43a52620d",
+      "figures/GATK-only_PR.png": "271ab18a434ee5e92edd19cd8d605cb7190ec30c8ec0e1dec765f6b0870504c1",
+      "figures/GATK+FreeBayes_F1.png": "46feda796ad467cf13abcfa4d139c9a10c69d886f2e51a6949fe43964e4003e4",
+      "figures/variant_counts_summary.png": "23fe5457c020f08a169028dd16204b908ebce492e18d2e18777300c6ee674b14",
+      "figures/GATK+FreeBayes_PR.png": "d3140951a70f1c9e32b30530ccb54480eed2efcb0fcdad5172370b8ea1052c8b",
+      "figures/reference_sensitivity.png": "b961392a9b2a20d82031799cceab4e0f69e4c19a220cff20dc583f01a781cdef",
+      "figures/reference_ranks.png": "0035fb613a6cd9b5f44689fab31d681763852ec6bd0b3b863b81aea9a538c488",
+      "figures/variant_counts.png": "3c05d78784ee1f5aab85f37c8a43964ed032a8f124d9be0afb6520cfd839f654",
+      "figures/GATK-only_F1.png": "b3f775365efaa2267ac0bd40dbb67bec5590b7ba1a388c84e381d1b88b0295c7",
+      "figures/per_sample/P5_cSCC_jaccard.png": "adb533acc2a522f64901c1a786a4818af448b703328f4add940f5eee5796a543",
+      "figures/per_sample/P4_cSCC_jaccard.png": "92449ae48684f42584b80d44ed65bd2d904c0821c9d63123d5b759aca80a1b29",
+      "figures/per_sample/P6_cSCC_jaccard.png": "a83b5d715ad573f02a496a97ef7158ab852179da25d5f1023314cf42d75ca9bd",
+      "figures/variant_counts.pdf": "365c7c22b81e97a6416f83fe992c6dffb23d3761684f120f2dab262988a14be1",
+      "figures/jaccard_mean.pdf": "56752c8c0496556b97bf1d48bdff85a4f5338d86c0a1f661f93d6a53cb611b17",
+      "figures/variant_counts_summary.pdf": "f2ff11c15e517fb22ceb160cce2e02c4b1ee4da3c68a219cc8044eff4a1b000d",
+      "figures/GATK-only_F1.pdf": "6290e98c8466c69577a154aaae4b822dcc2fc8a403e78e22be7476a150535c5d",
+      "figures/reference_ranks.pdf": "11a79b362ae5370cb214df514ead9fe3d178f2d5745d6e96c7b4e4e62c227fae",
+      "figures/GATK+FreeBayes_PR.pdf": "95c44a0f9fe97014029e35f14bbef235d36ef2c6c18ca32ee05ed7238ecae57e",
+      "figures/reference_sensitivity.pdf": "7de0e007fe35203078ad6ecf7dc7ef84269f148b9d185a5e56918a9bca952a6d",
+      "figures/GATK-only_PR.pdf": "d1a0aa0f835243aad4a406d72b2031a58874d67012d97ec314bb35194173b64d",
+      "figures/GATK+FreeBayes_F1.pdf": "1d194b34138084b3f473a6e9e290c914193f1011c124752fc9307a639f26d277",
+      "figures/per_sample/P6_cSCC_jaccard.pdf": "8aecd16567ff6e0e9dca551843a663364c0a51b3a2c8f153ccd83935e259e1de",
+      "figures/per_sample/P4_cSCC_jaccard.pdf": "e949d1b7f3a2918c5969f58b7d98695cb413c38a7b5a2a2fe387bd06433c3a14",
+      "figures/per_sample/P5_cSCC_jaccard.pdf": "40c5b6d534e04bef62b520089dadd442cb5b27e3078858e30cc60c154ab1e6f5",
+      "benchmark/results.json": "1d420cd3bfc9d9b53e6a2ba23be7239cee716ae83f23d09117daee65b3a9b4c7",
+      "benchmark/config.json": "6f2f7f6ab841d4ae56dc86040bb0f873ee42d2f02ca62d7e70b3239696dfe20e",
+      "pipeline_config.json": "4ce6ae462813a2ad35b3ba35574b2b660d20af49c6a8bea756ce2782aff099e1"
+    }
+  },
+  "selection": {
+    "performance|Pool|GATK+FreeBayes": [
+      [
+        "E20"
+      ],
+      [
+        "E19"
+      ],
+      [
+        "E21"
+      ]
+    ],
+    "performance|Pool|GATK-only": [
+      [
+        "E26"
+      ],
+      [
+        "E25"
+      ],
+      [
+        "E27"
+      ]
+    ],
+    "concordance|Pool|": [
+      [
+        "E5"
+      ]
+    ],
+    "reference_sensitivity|Pool|": [
+      [
+        "E14"
+      ],
+      [
+        "E9",
+        "E11"
+      ],
+      [
+        "E12"
+      ]
+    ],
+    "variant_counts|Pool|": [
+      [
+        "E15"
+      ]
+    ]
+  },
+  "model": "gpt-6.2-sol",
+  "backend": "openai-compatible",
+  "generated_at": "2026-12-03T18:10:48.139320+00:00",
+  "model_turn_s": 21.564006507396698
+}

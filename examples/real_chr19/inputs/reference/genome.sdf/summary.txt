@@ -1,0 +1,18 @@
+
+Input Data
+Files              : genome.fa
+Format             : FASTA
+Type               : DNA
+Number of sequences: 1
+Total residues     : 58617616
+Minimum length     : 58617616
+Mean length        : 58617616
+Maximum length     : 58617616
+
+Output Data
+SDF-ID             : de7e8afd-2daa-4783-adb5-5a987b95c1b9
+Number of sequences: 1
+Total residues     : 58617616
+Minimum length     : 58617616
+Mean length        : 58617616
+Maximum length     : 58617616

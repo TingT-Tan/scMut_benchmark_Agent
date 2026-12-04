@@ -1,0 +1,25 @@
+{
+  "version": "0.3.1",
+  "input_header_policy": "Private command/reference paths redacted in release copies only; every non-header record and the #CHROM sample line preserved. BGZF and indexes rebuilt. No normalization or benchmark rerun.",
+  "result_policy": "Numerical results, tables, figures and HTML unchanged. Cached config paths relocated; private inference tool transcripts and logs excluded.",
+  "historical_inference_hash_policy": "Original inference evidence hashes are retained as historical evidence, not rebound to newly relocated config metadata. Current packaged-file checksums are listed in the distribution manifest.",
+  "original_metadata_sha256": {
+    "benchmark/config.json": "6f2f7f6ab841d4ae56dc86040bb0f873ee42d2f02ca62d7e70b3239696dfe20e",
+    "pipeline_config.json": "4ce6ae462813a2ad35b3ba35574b2b660d20af49c6a8bea756ce2782aff099e1",
+    "scope_manifest.json": "c74954438779cdf616a2328644b0ab680aa423d08980785cf5ea3b4bf6e5663d",
+    "provenance/interpretation.json": "ab016154dc8c664bdddab0a4ecbb4da14533999987b7e66758d2cb13ca9bcaaa"
+  },
+  "original_benchmark_rtg_tasks": 48,
+  "packaging_rtg_tasks": 0,
+  "packaging_R_plots": 0,
+  "packaging_API_requests": 0,
+  "sample_ids": [
+    "P4_cSCC",
+    "P5_cSCC",
+    "P6_cSCC"
+  ],
+  "reference_ids": [
+    "GATK-only",
+    "GATK+FreeBayes"
+  ]
+}

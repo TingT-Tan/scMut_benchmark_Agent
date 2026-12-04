@@ -1,0 +1,2 @@
+sample	caller	platform	level	vcf	bed
+PatientA	GATK	10x	pool	calls/PatientA.vcf.gz	regions/PatientA.bed

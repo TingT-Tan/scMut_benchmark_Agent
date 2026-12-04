@@ -19,3 +19,30 @@ chat_sessions/
 *.env
 build/
 dist/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# API credentials
+.env
+.env.*
+*.env
+!api.env.example
+*.local.json
+
+# Generated outputs
+/outputs/
+*_scmut_outputs/
+examples/real_chr19/results/new_run/
+
+# Scientific container
+*.sif
+
+# macOS
+.DS_Store
+__MACOSX/
+._*

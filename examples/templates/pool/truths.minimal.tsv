@@ -1,0 +1,2 @@
+sample	reference_id	vcf	bed
+PatientA	GATK-only	truths/PatientA.vcf.gz	regions/PatientA.bed

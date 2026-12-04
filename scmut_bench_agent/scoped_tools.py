@@ -127,7 +127,8 @@ class UnifiedTools:
     def execute_smart(self,plan,out):
         d=self.backend.calculations();(out/'tables').mkdir();(out/'figures').mkdir()
         for name,key in [('cell_performance','per_cell'),('patient_performance','per_patient'),('summaries','summaries'),('jaccard_mean','concordance_summary'),('reference_sensitivity','reference_sensitivity')]:write_tsv(out/'tables'/(name+'.tsv'),d[key])
-        present={r['reference_id'] for r in self.backend.selected()};refs=[r for r in ['WES_hap_PASS3','WES_GATK_FreeBayes_shared'] if r in present]+sorted(present-{'WES_hap_PASS3','WES_GATK_FreeBayes_shared'});write_tsv(out/'tables/plot_reference_labels.tsv',[{'reference_id':r,'label':self.labels.get(r,r)} for r in refs])
+        from .references import reference_order
+        refs=reference_order(self.backend.selected(),[r for label in self.scope['references'] for r in self.labels if self.labels[r]==label]);write_tsv(out/'tables/plot_reference_labels.tsv',[{'reference_id':r,'label':self.labels.get(r,r)} for r in refs])
         code=Path(__file__).parent/'plotting';deadline=time.monotonic()+300
         for op in plan['operations']:
             if op=='write_report':continue

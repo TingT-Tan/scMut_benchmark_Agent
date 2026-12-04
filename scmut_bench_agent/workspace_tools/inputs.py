@@ -21,7 +21,7 @@ class Snapshot:
         self.root.mkdir(parents=True,mode=0o700);self.budget=[limit];self.records=[];self.mapping={};self.binds=[];self.reference_map={};self.settings={}
     def reference(self,source,key):
         from .runtime import reference_record
-        source=within(self.work,source);target='/references/'+self.root.name+'/'+('genome.sdf' if key=='sdf' else 'genome.fa')
+        source=self.reference_path(source);target='/references/'+self.root.name+'/'+('genome.sdf' if key=='sdf' else 'genome.fa')
         if key=='sdf':
             with self.fs.open(source,directory=True):pass
             for file,kind in self.fs.walk(source,max_files=10000,max_depth=30):
@@ -33,6 +33,17 @@ class Snapshot:
                 record=reference_record(self.fs,file,self.settings);self.records.append(record);self.binds.append([str(file),dest]);self.reference_map[str(file)]=dest
         dump(self.root/'input_records.json',self.records)
         return str(source)
+    def reference_path(self,source):
+        try:
+            return within(self.work,source)
+        except BoundaryError:
+            root=self.settings.get('reference_root')
+            if not root:raise
+            p=within(root,source)
+            # External authority is only for the fixed genome assets, never VCFs.
+            if p not in (Path(root)/'genome.fa',Path(root)/'genome.sdf'):
+                raise BoundaryError('External reference must use genome.fa and genome.sdf')
+            return p
     def path(self,value,parent):return within(self.work,Path(parent)/value if not Path(value).is_absolute() else value)
     def file(self,p):
         p=within(self.work,p)
@@ -113,9 +124,15 @@ def check_inputs(fs,work,session,settings,args):
         for patient in patients:
             if {r['reference_id'] for r in truths if r['sample']==patient}!=refs:raise ValueError('Missing patient-matched reference set for '+patient)
     for key in ('fasta','sdf'):
-        if not ev.get(key):raise ValueError('Explicit FASTA and SDF are required')
+        if not ev.get(key):
+            if not settings.get('reference_root'):raise ValueError('Explicit FASTA and SDF are required')
+            ev[key]=str(Path(settings['reference_root'])/('genome.fa' if key=='fasta' else 'genome.sdf'))
         progress=settings.get('_progress',lambda *a:None);progress('Checking read-only reference '+key)
-        source=snap.path(ev[key],parent);ev[key]=snap.reference(source,key)
+        source=Path(parent)/ev[key] if not Path(ev[key]).is_absolute() else Path(ev[key])
+        root=settings.get('reference_root')
+        if root and (settings.get('reference_override') or not ev.get(key)):
+            source=Path(root)/('genome.fa' if key=='fasta' else 'genome.sdf')
+        ev[key]=snap.reference(source,key)
     host=snap.root/'host';host.mkdir();tsv(host/'calls.tsv',calls);tsv(host/'truths.tsv',truths) if truths else None
     ev['manifest']=str(host/'calls.tsv');ev['truth_manifest']=str(host/'truths.tsv') if truths else None;spec.pop('sample_beds',None)
     spec['evaluation']=str(host/'evaluation.json');spec['output']=str(snap.root/'not_executed');spec['rscript']='Rscript'

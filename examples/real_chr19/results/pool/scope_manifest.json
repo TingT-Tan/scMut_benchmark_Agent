@@ -1,0 +1,62 @@
+{
+  "input_sha256": {
+    "benchmark/results.json": "7d6da2ff90cfbee01413a32872d3a865b29379833315bc18cd3d29af4bb889da",
+    "benchmark/config.json": "5878531b063c353011abde864af52dc484f4705327bf62efc2a937481b2c1088",
+    "pipeline_config.json": "f81f7a3ff46e961640643b3e058ab936cf49ac8f6fc1ac8b707e559e7cf22d46",
+    "tables/delta_median_IQR.tsv": "b3fd67804bd245ee094e65bfaf0f9760eef873881508d2efbbd391b3136df365",
+    "tables/GATK-only_jitter.tsv": "e8fa461a2c0286016addaae6771c717f6e1dfc1ef834bf1bc5948bcd21ca030c",
+    "tables/jaccard_by_sample.tsv": "5bbe2c1d9195db0411d6c5ab71e3d58286fdae16f26458cad5bd9059d71436f8",
+    "tables/variant_counts.tsv": "5bc29f16d4618f9049712f4005d80092aa5466e4198bcd02b5b4b1c70b5d009c",
+    "tables/performance.tsv": "e1502d91994708dceabb09115622afb698f7f78915a8c69115ead8ab751734fb",
+    "tables/GATK+FreeBayes_jitter.tsv": "5c6d962ecf9e8fb026644c19746e3842fff8d0bb26b04197953cd50a97b86505",
+    "tables/plot_performance.tsv": "430a9dd8ea849bda112f080ba426e241c0a5e0dd5d38656d6372ef596f66fc59",
+    "tables/reference_sensitivity.tsv": "680d336e01d9dbdabc7276f019cf848942b9f30b13efc4c4d74a47f96145daad",
+    "tables/plot_ranks.tsv": "058e30eb7d7f672d1b889bef7c4500131e76914f557c23255bfccf776090f0ec",
+    "tables/summaries.tsv": "90d1b0669520244b0e260f65cb85aba0f2f1186e401bee35f15ea0d9cbecff26",
+    "tables/input_checks.tsv": "1058d207c01dd96e41db267a0a7cd835f059ebfe5f9323cd84e9192d7a2f78f5",
+    "tables/jaccard_mean.tsv": "1276d10b6a2f4b60929adc870fa34363d0099331ce49cbcf2dee4ef3813b78bb",
+    "tables/plot_sensitivity.tsv": "e1ed5f0e56dca145f8f8134273ad2d1dd4d29859d5750aac1097161082617b36"
+  },
+  "source_run": ".",
+  "source_sha256": "7d6da2ff90cfbee01413a32872d3a865b29379833315bc18cd3d29af4bb889da",
+  "scope": {
+    "samples": [
+      "P4_cSCC",
+      "P5_cSCC",
+      "P6_cSCC"
+    ],
+    "callers": [
+      "Freebayes",
+      "GATK",
+      "Monopogen",
+      "Samtools",
+      "Strelka2",
+      "Varscan2",
+      "cellsnp-lite",
+      "scSNV"
+    ],
+    "references": [
+      "GATK-only",
+      "GATK+FreeBayes"
+    ],
+    "cell_types": []
+  },
+  "original_population": {
+    "patients": 3,
+    "callers": 8,
+    "references": 2,
+    "comparisons": 48,
+    "cell_types": 0
+  },
+  "report_population": {
+    "patients": 3,
+    "callers": 8,
+    "references": 2,
+    "comparisons": 48,
+    "evaluation_units": 3,
+    "cell_types": 0
+  },
+  "mode": "saved-result subset; no RTG/variant calling",
+  "unavailable": [],
+  "missing_evaluations": 0
+}

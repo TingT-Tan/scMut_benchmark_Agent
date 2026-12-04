@@ -4,10 +4,7 @@ import csv
 import html
 from pathlib import Path
 
-DEFAULT_REFERENCE_LABELS = {
-    "WES_hap_PASS3": "GATK-only",
-    "WES_GATK_FreeBayes_shared": "GATK+FreeBayes",
-}
+DEFAULT_REFERENCE_LABELS = {}  # Identity names unless users explicitly configure labels.
 
 
 def esc(value):

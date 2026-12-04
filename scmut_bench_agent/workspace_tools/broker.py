@@ -33,7 +33,7 @@ def validate(schema,args):
 
 class WorkspaceTools:
     def __init__(self,work,session,settings):
-        self.work=Path(work);self.session=Path(session);self.settings=settings;self.fs=SafeFS([work]);self.session.mkdir(parents=True,mode=0o700,exist_ok=True)
+        self.work=Path(work);self.session=Path(session);self.settings=settings;self.fs=SafeFS([work]+([settings['reference_root']] if settings.get('reference_root') else []));self.session.mkdir(parents=True,mode=0o700,exist_ok=True)
         self.checks={};self.last_check=None;self.plans={};self.evidence={};self.finished=None;self.delegate=None;self.model=None;self.job=None;self.discovery=None;self.opened_source=None;self.random_selection=None;self.failed_checks={}
         self.source=self.session/'workspace_metadata.json';dump(self.source,{'working_directory':str(work)});self.source_hash=hashlib.sha256(self.source.read_bytes()).hexdigest()
         self.rscript=self.make_bridge()
@@ -195,6 +195,9 @@ class WorkspaceTools:
         for row in rows:
             ref=row.get('reference',self.delegate.labels.get(row.get('reference_id'),row.get('reference_id')))
             groups.setdefault((row.get('cell_type'),ref),[]).append(row)
+        from ..references import direction, pair_info
+        reference_pair=self.delegate.backend.reference_pair()
+        ref_info=pair_info(reference_pair,self.delegate.labels)
         output=[]
         for (ct,ref),rr in groups.items():
             raw_all=[r for r in selected if r.get('cell_type')==ct and self.delegate.labels.get(r['reference_id'],r['reference_id'])==ref]
@@ -217,12 +220,12 @@ class WorkspaceTools:
                 item['differences'].append(delta)
             from ..scientific_facts import metric_ranks
             item['metric_ranks']={m:metric_ranks(rr,m,lambda c,k:{(r['sample'],r['unit']) for r in raw if r['caller']==c and r.get(k) is not None}) for m in ['precision','recall','f1']}
-            item['reference_delta_direction']='GATK+FreeBayes minus GATK-only; percentage points'
+            item['reference_delta_direction']=ref_info['direction']
             output.append(item)
         result['computed_comparisons']=output
         pairs=result.get('patient_changes',result.get('paired_rows',[]));delta_groups={}
         for row in pairs:delta_groups.setdefault((row.get('cell_type'),row['caller']),[]).append(row)
-        result['reference_delta_facts']=[{'cell_type':ct,'caller':caller,'direction':'GATK+FreeBayes minus GATK-only','unit':'percentage points',
+        result['reference_delta_facts']=[{'cell_type':ct,'caller':caller,**ref_info,'unit':'percentage points',
              **{'delta_'+m+'_pp':sum(v)/len(v) if v else None for m in ['precision','recall','f1'] for v in [[x['delta_'+m+'_pp'] for x in rr if x.get('delta_'+m+'_pp') is not None]]},
              'paired_patients':len({x['sample'] for x in rr})} for (ct,caller),rr in delta_groups.items()]
 
@@ -248,7 +251,7 @@ class WorkspaceTools:
         try:
             # Detect private snapshot changes before passing paths to the fixed CLI.
             from .runtime import verify
-            verify(check['records'],self.work)
+            verify(check['records'],self.work,self.settings.get('reference_root'))
             args=container_command({**self.settings,'reference_binds':check.get('reference_binds',[])},self.session)
             if plan['kind']=='benchmark':args+=['run','--config','/job/plans/'+plan['plan_id']+'/config.json']
             else:args+=['report','--run',plan['configuration']['run'],'--out',plan['configuration']['out']]
@@ -271,7 +274,7 @@ class WorkspaceTools:
                             self.settings.get('_progress',lambda *a:None)('RTG completed '+str(count)+'/'+str(plan['summary']['RTG_tasks']));last_count=count
                     time.sleep(.3)
                 if process.returncode:raise RuntimeError('Existing CLI failed; see execution log')
-            verify(check['records'],self.work)
+            verify(check['records'],self.work,self.settings.get('reference_root'))
             self.job['phases'].update(benchmark='complete',fixed_r='complete',html='running')
             stage('Building selected HTML report with fixed R figures')
             from ..saved_report import export

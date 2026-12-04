@@ -7,10 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = None
 import csv
 
-DEFAULT_LABELS = {
-    "GATK-only": "WES_hap_PASS3",
-    "GATK+FreeBayes": "WES_GATK_FreeBayes_shared",
-}
+DEFAULT_LABELS = {}  # Run-specific reference IDs populate the schema below.
 SCHEMA = {
     "type": "object",
     "properties": {

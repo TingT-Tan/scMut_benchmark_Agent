@@ -82,10 +82,11 @@ def plot(out,rscript,labels):
     code=Path(__file__).parent/'plotting'
     (out/'figures').mkdir(exist_ok=True)
     from .presentation import DEFAULT_REFERENCE_LABELS
+    from .references import reference_ids
     resolved={**DEFAULT_REFERENCE_LABELS,**labels}
     data=json.loads((out/'benchmark/results.json').read_text())
     refs={r['reference_id'] for r in data['per_sample']}
-    order=[r for r in ['WES_hap_PASS3','WES_GATK_FreeBayes_shared'] if r in refs]+sorted(refs-{'WES_hap_PASS3','WES_GATK_FreeBayes_shared'})
+    order=reference_ids(data['per_sample'])
     write_tsv(out/'tables/plot_reference_labels.tsv',[{'reference_id':r,'label':resolved.get(r,r)} for r in order])
     dump(out/'provenance/reference_labels.json',resolved)
     first=None

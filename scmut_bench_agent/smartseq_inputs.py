@@ -39,7 +39,7 @@ def load(path):
     if cfg['backend']=='rtg' and (not cfg.get('fasta') or not cfg.get('sdf')):raise InputError('Explicit FASTA and SDF required')
     if not cfg['truths']:raise InputError('This Smart-seq2 slice requires patient-matched references')
     refs={r['reference_id'] for r in cfg['truths']}
-    labels={'WES_hap_PASS3':'GATK-only','WES_GATK_FreeBayes_shared':'GATK+FreeBayes',**spec.get('reference_labels',{})}
+    labels={ref:spec.get('reference_labels',{}).get(ref,ref) for ref in refs}
     display=[labels.get(ref,ref) for ref in refs]
     if any(not isinstance(v,str) or not v for v in display) or len(set(display))!=len(display):raise InputError('Explicit unique nonempty reference display names required')
     for c in cells:

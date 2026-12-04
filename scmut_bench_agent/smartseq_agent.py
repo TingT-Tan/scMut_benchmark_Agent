@@ -6,6 +6,7 @@ from .smartseq_stats import describe,performance,reference_comparison,finite
 from .analysis_agent import AnalysisClient
 from .chat_client import Client
 from .presentation import DEFAULT_REFERENCE_LABELS
+from .references import run_order, labels_for, pair, pair_info
 
 FILTERS={k:{'type':'array','items':{'type':'string'}} for k in ['patients','callers','references']}
 FILTERS['cells']={'anyOf':[{'type':'array','items':{'type':'string'}},{'type':'null'}]}
@@ -21,14 +22,17 @@ class SmartTools:
     def __init__(self,run,session,rscript):
         self.run=Path(run).resolve();self.source=self.run/'benchmark/results.json';self.source_hash=hashlib.sha256(self.source.read_bytes()).hexdigest()
         self.data=json.loads(self.source.read_text());self.rows=self.data['per_sample'];self.policy=self.data['policy']
-        spec=json.loads((self.run/'pipeline_config.json').read_text());self.labels={**DEFAULT_REFERENCE_LABELS,**spec.get('reference_labels',{})}
-        self.available={'patients':sorted({r['sample'] for r in self.data['selected_cells']}),'cells':sorted({r['cell'] for r in self.data['selected_cells']}),'callers':list(self.policy['callers']),'references':[self.labels.get(r,r) for r in sorted({r['reference_id'] for r in self.rows})]}
+        spec=json.loads((self.run/'pipeline_config.json').read_text());self.labels=labels_for(run_order(self.run,self.rows),spec.get('reference_labels',{}))
+        self.available={'patients':sorted({r['sample'] for r in self.data['selected_cells']}),'cells':sorted({r['cell'] for r in self.data['selected_cells']}),'callers':list(self.policy['callers']),'references':[self.labels.get(r,r) for r in run_order(self.run,self.rows)]}
         self.scope={**self.available,'cells':None};self.evidence={};self.plans={};self.finished=None
+    def reference_pair(self,scope=None):
+        s=scope or self.scope;present={r['reference_id'] for r in self.selected(s)}
+        return pair([r for label in s['references'] for r in self.labels if self.labels[r]==label and r in present])
     def selected(self,scope=None):
         s=scope or self.scope
         return [r for r in self.rows if r['sample'] in s['patients'] and (s['cells'] is None or r['unit'] in s['cells']) and r['caller'] in s['callers'] and self.labels.get(r['reference_id'],r['reference_id']) in s['references']]
     def calculations(self):
-        rows=self.selected();s=self.scope;policy={**self.policy,'callers':s['callers']}
+        rows=self.selected();s=self.scope;policy={**self.policy,'callers':s['callers'],'reference_order':[r for label in s['references'] for r in self.labels if self.labels[r]==label]}
         selected_cell={(r['sample'],r['unit']) for r in rows}
         counts=[r for r in self.data['counts'] if (r['sample'],r['cell']) in selected_cell and r['caller'] in s['callers']]
         pairs=[r for r in self.data['concordance'] if (r['sample'],r['unit']) in selected_cell and r['caller_a'] in s['callers'] and r['caller_b'] in s['callers']]
@@ -78,8 +82,9 @@ class SmartTools:
             candidate=json.loads(json.dumps(self.scope))
             for k,v in args.items():
                 if k=='cells' and v is None:candidate[k]=None;continue
+                if k=='references':v=[self.labels.get(x,x) for x in v]
                 if not v or set(v)-set(self.available[k]):raise ValueError('Unknown or empty '+k+'; inspect_scope for exact manifest IDs')
-                candidate[k]=sorted(set(v))
+                candidate[k]=list(dict.fromkeys(v)) if k=='references' else sorted(set(v))
             if not self.selected(candidate):raise ValueError('No evaluated rows in requested scope; reset cells=null when switching patients if needed')
             self.scope=candidate;return self.envelope({'selection_updated':True})
         if name=='finish':
@@ -92,7 +97,7 @@ class SmartTools:
             details=data['per_cell'][offset:offset+limit] if args.get('detail')=='cells' or total<=64 else []
             return self.envelope({'per_cell':details,'cell_rows_total':total,'cell_rows_returned':len(details),'cell_rows_omitted':total-len(details),'detail_note':'Patient/cohort calculations use the entire current scope; cell detail limits are output-only. Select a patient/caller/cell or request detail=cells with offset/limit for more.',**{k:data[k] for k in ['per_patient','summaries','ranking_checks']}})
         if name=='query_concordance':return self.envelope({k:data[k] for k in ['patient_concordance','concordance_summary']})
-        if args['dimension']=='references':return self.envelope({'paired_cells':data['paired_cells'] if len(data['paired_cells'])<=64 else [],'paired_cell_rows_total':len(data['paired_cells']),'detail_note':'Patient changes use every qualifying matched cell; select a patient/caller/cell for complete cell-level details.','patient_changes':data['reference_sensitivity'],'direction':self.labels.get('WES_GATK_FreeBayes_shared','GATK+FreeBayes')+' minus '+self.labels.get('WES_hap_PASS3','GATK-only')})
+        if args['dimension']=='references':return self.envelope({'paired_cells':data['paired_cells'] if len(data['paired_cells'])<=64 else [],'paired_cell_rows_total':len(data['paired_cells']),'detail_note':'Patient changes use every qualifying matched cell; select a patient/caller/cell for complete cell-level details.','patient_changes':data['reference_sensitivity'],**pair_info(self.reference_pair(),self.labels)})
         if args['dimension']=='cells':
             index={(r['sample'],r['caller'],r['reference_id']):r for r in data['per_patient']}
             rows=[{**r,'delta_f1_vs_patient_pp':100*(r['f1']-index[r['sample'],r['caller'],r['reference_id']]['f1']) if r['included'] and finite(r['f1']) and finite(index[r['sample'],r['caller'],r['reference_id']]['f1']) else None} for r in data['per_cell']]

@@ -1,12 +1,13 @@
 """English Smart-seq2 report using computed patient tables and fixed PNGs."""
 import base64,json,zipfile
 from pathlib import Path
+from .references import direction,pair,reference_ids
 from .presentation import table,esc,DEFAULT_REFERENCE_LABELS,write_tsv
 
 
 def render(out):
     out=Path(out);data=json.loads((out/'benchmark/results.json').read_text());spec=json.loads((out/'pipeline_config.json').read_text())
-    labels={**DEFAULT_REFERENCE_LABELS,**spec.get('reference_labels',{})};policy=data['policy']
+    labels={r['reference_id']:spec.get('reference_labels',{}).get(r['reference_id'],r['reference_id']) for r in data['per_sample']};policy=data['policy']
     details=lambda title,content:'<details><summary>'+esc(title)+'</summary>'+content+'</details>'
     def img(name):
         p=out/'figures'/(name+'.png')
@@ -48,7 +49,7 @@ def render(out):
             if n:body+='<p>'+str(n)+' patient/caller points exceed the fixed PR axis limit of 0.8; their metrics remain in the table.</p>'
     body+='<h2>Reference-set comparison</h2>'
     if data['reference_sensitivity']:
-        body+=img('reference_F1_change')+'<p>Direction: '+esc(labels['WES_GATK_FreeBayes_shared'])+' − '+esc(labels['WES_hap_PASS3'])+'. Patient means use matched cells with defined metrics at both reference endpoints.</p>'
+        body+=img('reference_F1_change')+'<p>Direction: '+esc(direction(pair(reference_ids(data['per_sample'])),labels))+'. Patient means use matched cells with defined metrics at both reference endpoints.</p>'
         paired=[]
         for r in data['reference_sensitivity']:
             paired.append({**r,**{k:(f'{v:.1f}' if v is not None else 'NA') for k,v in r.items() if k.startswith('delta_')}})
@@ -56,7 +57,7 @@ def render(out):
     else:body+='<p>No eligible paired-reference data are available.</p>'
     body+='<h2>Downloads and methods</h2><p><a href="complete_results.zip">Download complete results</a></p>'
     methods='<p>Per-cell Precision = TP_call/(TP_call+FP), Recall = TP_truth/(TP_truth+FN), F1 is their harmonic mean. Existing zero-denominator rules are retained. Missing values are excluded, never filled with zero; all-undefined means remain missing. Patient F1 averages finite cell F1 values; it is not recomputed from pooled counts.</p>'
-    methods+='<p>Summary eligibility uses '+esc('TP_truth + FN' if policy['truth_basis']=='reference' else 'TP_call + FN')+' ≥ '+str(policy['minimum_truth'])+'. The paired reference subset is the intersection of eligible cell/caller records at both endpoints. Counts and concordance remain independent of the reference-specific performance threshold. Jaccard is computed within each cell, averaged over defined cells within each patient, then averaged over defined patient means with equal weight. Cell-level comparisons are retained. GATK+FreeBayes is the intersection reference from the two callers.</p>'
+    methods+='<p>Summary eligibility uses '+esc('TP_truth + FN' if policy['truth_basis']=='reference' else 'TP_call + FN')+' ≥ '+str(policy['minimum_truth'])+'. The paired reference subset is the intersection of eligible cell/caller records at both endpoints. Counts and concordance remain independent of the reference-specific performance threshold. Jaccard is computed within each cell, averaged over defined cells within each patient, then averaged over defined patient means with equal weight. Cell-level comparisons are retained. Reference names are taken from explicit input metadata.</p>'
     methods+='<p>The primary population remains biallelic SNV record-ALT, record FILTER and 0-based half-open per-cell BED. GT and FORMAT FT are ignored. This restricted mode differs from historical raw-VCF genotype/full-variant evaluation. Source manifest provides patient and WES links; chromosome names do not certify assembly or identity.</p>'
     methods+='<p>Paired significance testing was not run. This run contains '+str(patients)+' patients. The project display requirement is at least six complete independent patients; cell counts cannot substitute for patient counts. Indels, other variant types, causal depth/VAF explanations and other omics are outside this evaluation.</p>'
     methods+='<p>Smart-seq2 fixed plotting adapter 1.0.0 uses the supplied patient-level styles and original reference-change plot. PR limits remain 0–0.8; fixed jitter seed=1 and height=0. Software versions, original rules and parameter records accompany the results.</p>'

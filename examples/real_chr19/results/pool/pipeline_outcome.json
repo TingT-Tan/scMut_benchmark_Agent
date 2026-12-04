@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "operation": "selected_saved_result_report",
+  "rtg_tasks": 0,
+  "variant_calling": false,
+  "model_generated_numbers": false,
+  "scope": {
+    "samples": [
+      "P4_cSCC",
+      "P5_cSCC",
+      "P6_cSCC"
+    ],
+    "callers": [
+      "Freebayes",
+      "GATK",
+      "Monopogen",
+      "Samtools",
+      "Strelka2",
+      "Varscan2",
+      "cellsnp-lite",
+      "scSNV"
+    ],
+    "references": [
+      "GATK-only",
+      "GATK+FreeBayes"
+    ],
+    "cell_types": []
+  }
+}

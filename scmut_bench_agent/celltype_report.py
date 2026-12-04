@@ -159,7 +159,8 @@ def render(source, out, *, inplace=False):
     patients = len({r['sample'] for r in cfg['calls']})
     units = len({(r['sample'],r['unit']) for r in cfg['calls']})
     refs = {r['reference_id'] for r in cfg['truths']}
-    ref_order = [r for r in ('WES_hap_PASS3','WES_GATK_FreeBayes_shared') if r in refs] + sorted(refs-{'WES_hap_PASS3','WES_GATK_FreeBayes_shared'})
+    from .references import reference_ids
+    ref_order = reference_ids(cfg['truths'])
     nav = {ct:'cell-type-'+str(i+1) for i,ct in enumerate(types)}
     body = '<h1>10x cell-type benchmark</h1><h2>Analysis overview</h2>'
     overview = [{'Patient count':patients,'Cell type count':len(types),'Caller count':len({r['caller'] for r in cfg['calls']}),
@@ -268,8 +269,6 @@ def render(source, out, *, inplace=False):
     method += '<p>Unique biallelic SNV ALT records use record FILTER '+esc(cfg['filter'])+' and the configured BED assignments (0-based, half-open). GT and FORMAT FT are ignored. Reference matching uses the saved RTG site-only record-ALT workflow with --sample ALT,ALT and --squash-ploidy. Jaccard uses exact CHROM/POS/REF/ALT sets within each patient and cell type; defined patient-level Jaccards are averaged.</p>'
     if cfg['backend']!='rtg':
         method = method.replace('Reference matching uses the saved RTG site-only record-ALT workflow with --sample ALT,ALT and --squash-ploidy.', 'Reference matching uses the saved restricted exact SNV allele-set demonstration backend (snv-demo).')
-    if 'WES_GATK_FreeBayes_shared' in refs:
-        method += '<p>'+esc(labels['WES_GATK_FreeBayes_shared'])+' is the intersection of GATK and FreeBayes reference calls.</p>'
     statusfiles = [p for ct,child,_ in contexts for p in (child/'tables').glob('*_pairwise_status.txt')]
     if statusfiles and all(p.read_text().strip()!='Enabled' for p in statusfiles):
         counts = ', '.join(ct+': '+str(len({r['sample'] for r in cfg['calls'] if r['cell_type']==ct})) for ct in types)

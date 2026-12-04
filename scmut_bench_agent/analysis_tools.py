@@ -2,6 +2,7 @@
 import csv, hashlib, html, json, math, shutil, subprocess, uuid, time
 from pathlib import Path
 from collections import defaultdict
+from .references import run_order, labels_for, pair, pair_info, direction
 FILTER_PROPERTIES = {k: {'type': 'array', 'items': {'type': 'string'}} for k in ['samples', 'callers', 'references', 'cell_types']}
 
 def spec(name, description, properties=None, required=None):
@@ -30,16 +31,22 @@ class AnalysisTools:
             raise ValueError('Duplicate sample/unit/caller/reference rows; resolve upstream before analysis')
         if not self.rows:
             raise ValueError('This minimal analysis agent requires existing reference performance results; no-truth orchestration remains unsupported.')
-        self.labels = {'WES_hap_PASS3': 'GATK-only', 'WES_GATK_FreeBayes_shared': 'GATK+FreeBayes'}
+        self.labels = labels_for(run_order(self.run,self.rows))
         config = self.run / 'pipeline_config.json'
         if config.exists():
-            self.labels.update(json.loads(config.read_text()).get('reference_labels', {}))
-        self.scope = {'samples': sorted({r['sample'] for r in self.rows}), 'callers': sorted({r['caller'] for r in self.rows}), 'references': [self.labels.get(r, r) for r in sorted({r['reference_id'] for r in self.rows})]}
+            self.labels=labels_for(run_order(self.run,self.rows),json.loads(config.read_text()).get('reference_labels', {}))
+        self.scope = {'samples': sorted({r['sample'] for r in self.rows}), 'callers': sorted({r['caller'] for r in self.rows}), 'references': [self.labels.get(r, r) for r in run_order(self.run,self.rows)]}
         self.scope['cell_types'] = sorted({self.cell_type(r) for r in self.rows if self.cell_type(r) is not None})
         self.available = json.loads(json.dumps(self.scope))
         self.evidence = {}
         self.plans = {}
         self.finished = None
+
+    def reference_pair(self, scope=None):
+        s=scope or self.scope
+        selected={r['reference_id'] for r in self.selected(s)}
+        inverse={v:k for k,v in self.labels.items()}
+        return pair([inverse.get(r,r) for r in s['references'] if inverse.get(r,r) in selected])
 
     @staticmethod
     def cell_type(row):
@@ -121,11 +128,12 @@ class AnalysisTools:
                     raise ValueError('Selection must be nonempty: ' + k)
                 resolved = []
                 for v in values:
+                    if k=='references':v=self.labels.get(v,v)
                     matches = [a for a in self.available[k] if a == v or (k == 'samples' and a.startswith(v + '_'))]
                     if len(matches) != 1:
                         raise ValueError('Unknown or ambiguous ' + k + ': ' + v + '; inspect_scope for available labels')
                     resolved.append(matches[0])
-                candidate[k] = sorted(set(resolved))
+                candidate[k] = list(dict.fromkeys(resolved)) if k=='references' else sorted(set(resolved))
             if not self.selected(candidate):
                 raise ValueError('Selected combination has no saved result rows')
             self.scope = candidate
@@ -150,14 +158,14 @@ class AnalysisTools:
                     out.append({'sample': r['sample'], 'cell_type':self.cell_type(r), 'caller': r['caller'], 'reference': self.labels.get(r['reference_id'], r['reference_id']), 'f1': r['f1'], 'precision': r['precision'], 'recall': r['recall'], 'fp': r['fp'], 'fn': r['fn'], 'f1_minus_caller_mean': None if mean is None or r['f1'] is None else r['f1'] - mean})
                 return self.envelope({'comparison': 'within-caller sample contributions; no significance or causal claim', 'rows': out})
             index = {(r['sample'], r.get('unit'), r['caller'], r['reference_id']): r for r in rows}
-            paired = []
+            paired = [];ref_pair=self.reference_pair()
             for r in rows:
-                if r['reference_id'] != 'WES_hap_PASS3':
+                if not ref_pair or r['reference_id'] != ref_pair[0]:
                     continue
-                other = index.get((r['sample'], r.get('unit'), r['caller'], 'WES_GATK_FreeBayes_shared'))
+                other = index.get((r['sample'], r.get('unit'), r['caller'], ref_pair[1]))
                 if other:
-                    paired.append({'sample': r['sample'], 'cell_type':self.cell_type(r), 'caller': r['caller'], 'direction': 'GATK+FreeBayes minus GATK-only', 'delta_precision_pp': None if r['precision'] is None or other['precision'] is None else 100 * (other['precision'] - r['precision']), 'delta_recall_pp': None if r['recall'] is None or other['recall'] is None else 100 * (other['recall'] - r['recall']), 'delta_f1_pp': None if r['f1'] is None or other['f1'] is None else 100 * (other['f1'] - r['f1'])})
-            return self.envelope({'comparison': 'paired standard reference sets', 'paired_rows': paired, 'mean_deltas_pp': [{'cell_type':ct,'caller':c,**{m:sum(v)/len(v) if v else None for m in ['delta_precision_pp','delta_recall_pp','delta_f1_pp'] for v in [[r[m] for r in paired if r['caller']==c and r['cell_type']==ct and r[m] is not None]]}} for ct,c in sorted({(r['cell_type'],r['caller']) for r in paired})], 'paired_samples': len({r['sample'] for r in paired}), 'summary': self.summaries(rows), 'missing_pairs': 'Only complete saved pairs are included; omitted samples must not be assumed zero'})
+                    paired.append({'sample': r['sample'], 'cell_type':self.cell_type(r), 'caller': r['caller'], **pair_info(ref_pair,self.labels), 'delta_precision_pp': None if r['precision'] is None or other['precision'] is None else 100 * (other['precision'] - r['precision']), 'delta_recall_pp': None if r['recall'] is None or other['recall'] is None else 100 * (other['recall'] - r['recall']), 'delta_f1_pp': None if r['f1'] is None or other['f1'] is None else 100 * (other['f1'] - r['f1'])})
+            return self.envelope({'comparison': 'paired selected reference sets', **pair_info(ref_pair,self.labels), 'paired_rows': paired, 'mean_deltas_pp': [{'cell_type':ct,'caller':c,**{m:sum(v)/len(v) if v else None for m in ['delta_precision_pp','delta_recall_pp','delta_f1_pp'] for v in [[r[m] for r in paired if r['caller']==c and r['cell_type']==ct and r[m] is not None]]}} for ct,c in sorted({(r['cell_type'],r['caller']) for r in paired})], 'paired_samples': len({r['sample'] for r in paired}), 'summary': self.summaries(rows), 'missing_pairs': 'Only complete saved pairs are included; omitted samples must not be assumed zero'})
         if name == 'query_concordance':
             rr = [r for r in self.data.get('concordance', []) if self.type_selected(r,self.scope) and r['sample'] in self.scope['samples'] and r['caller_a'] in self.scope['callers'] and (r['caller_b'] in self.scope['callers'])]
             g = defaultdict(list)
@@ -227,11 +235,11 @@ class AnalysisTools:
         write('per_sample.tsv', rows)
         write('summary.tsv', self.summaries(rows))
         index = {(r['sample'], r.get('unit'), r['caller'], r['reference_id']): r for r in rows}
-        paired = []
+        paired = [];ref_pair=self.reference_pair(plan['scope'])
         for r in rows:
-            if r['reference_id'] != 'WES_hap_PASS3':
+            if not ref_pair or r['reference_id'] != ref_pair[0]:
                 continue
-            b = index.get((r['sample'], r.get('unit'), r['caller'], 'WES_GATK_FreeBayes_shared'))
+            b = index.get((r['sample'], r.get('unit'), r['caller'], ref_pair[1]))
             if b:
                 paired.append({'sample': r['sample'], 'cell_type':self.cell_type(r), 'caller': r['caller'], **{m + '_delta_pp': None if r[m] is None or b[m] is None else 100 * (b[m] - r[m]) for m in ['precision', 'recall', 'f1']}})
         if paired:
@@ -242,7 +250,8 @@ class AnalysisTools:
             rscript = shutil.which(self.rscript)
             if not rscript:
                 raise ValueError('Rscript unavailable; supply --rscript')
-            data = [{'Sample': r['sample'], 'Tool': r['caller'], 'Precision': r['precision'], 'Sensitivity': r['recall'], 'F_measure': r['f1'], 'Reference': self.labels.get(r['reference_id'], r['reference_id'])} for r in rows]
+            data = [{'Sample': r['sample'], 'Tool': r['caller'], 'Precision': r['precision'], 'Sensitivity': r['recall'], 'F_measure': r['f1'], 'Reference': self.labels.get(r['reference_id'], r['reference_id'])} for ref in [x for x in plan['scope']['references']] for r in rows if self.labels.get(r['reference_id'],r['reference_id'])==ref]
+            if op == 'plot_reference_sensitivity' and not ref_pair:raise ValueError('Select exactly two reference IDs for paired plotting')
             if op == 'plot_jaccard':
                 rr = [r for r in self.data.get('concordance', []) if self.type_selected(r,plan['scope']) and r['sample'] in plan['scope']['samples'] and r['caller_a'] in plan['scope']['callers'] and (r['caller_b'] in plan['scope']['callers'])]
                 if not rr:

@@ -12,6 +12,8 @@ def main(argv=None):
         prog="scmut",
         description="Biallelic SNV record-ALT benchmarking and saved-result queries.",
     )
+    from . import __version__
+    parser.add_argument("--version", action="version", version="scmut " + __version__)
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser(
         "run",
@@ -50,8 +52,9 @@ def main(argv=None):
     )
     chat.add_argument("--agent", action="store_true", help="Bounded analysis tools with explicit confirmation for new outputs.")
     chat.add_argument("--rscript", default="Rscript", help="Existing Rscript executable for approved fixed-function plots.")
-    chat.add_argument('--backend', choices=['codex','api'], default='codex')
+    chat.add_argument('--backend', choices=['codex','api'], default='api')
     chat.add_argument('--workspace', type=Path, help='Authorized original-input workspace; independent API agent only.')
+    chat.add_argument('--reference', type=Path, help='Read-only genome.fa, genome.fa.fai and genome.sdf directory; fallback SCMUT_REFERENCE.')
     chat.add_argument('--settings', type=Path, help='Workspace execution settings, without credentials.')
     chat.add_argument('--base-url', help='OpenAI-compatible base URL, e.g. https://provider/v1; key stays in SCMUT_API_KEY.')
     chat.add_argument('--model')
@@ -99,6 +102,8 @@ def main(argv=None):
             return 0 if receipt['interpretation']['status'] == 'complete' else 1
         else:
             if args.backend=='api':
+                from .launch import prepare
+                prepare(args)
                 from .api_terminal import terminal
                 terminal(args)
                 return 0

@@ -44,7 +44,7 @@ def create(args):
     else:os.environ.pop('SCMUT_API_REASONING_EFFORT',None)
     if args.workspace:
         if not args.settings:raise ValueError('--workspace requires --settings (authorized roots, separate output_root, SIF)')
-        s=json.loads(args.settings.read_text());allowed={'allowed_roots','output_root','sif','singularity','snapshot_bytes','max_files','job_timeout','llm_summary','interpretation_timeout'}
+        s=json.loads(args.settings.read_text());allowed={'allowed_roots','output_root','sif','singularity','snapshot_bytes','max_files','job_timeout','llm_summary','interpretation_timeout','reference_root','reference_override'}
         if not isinstance(s,dict) or not {'allowed_roots','output_root','sif'}<=set(s):raise ValueError('Workspace settings require allowed_roots, output_root and sif')
         if set(s)-allowed:raise ValueError('Unknown workspace setting; API credentials belong in the environment')
         from .workspace_tools.safety import SafeFS

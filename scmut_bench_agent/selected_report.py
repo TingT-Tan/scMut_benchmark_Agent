@@ -38,7 +38,7 @@ def prepare(run,scope,out):
     pairs=[r for r in source['concordance'] if (r['sample'],r['unit']) in units and r['caller_a'] in callers and r['caller_b'] in callers]
     data={'per_sample':rows,'concordance':pairs}
     if u.kind=='smartseq':
-        policy={**source['policy'],'callers':scope['callers']}
+        policy={**source['policy'],'callers':scope['callers'],'reference_order':[ref for label in scope['references'] for ref in u.labels if u.labels[ref]==label]}
         counts=[r for r in source['counts'] if (r['sample'],r['cell']) in units and r['caller'] in callers]
         data.update(describe(rows,pairs,counts,policy));data.update(policy=policy,counts=counts,selected_cells=[r for r in source['selected_cells'] if (r['sample'],r['cell']) in units],missing_inputs=[r for r in source['missing_inputs'] if r.get('sample') in samples and r.get('caller') in callers])
         spec['smartseq']={**spec['smartseq'],'callers':scope['callers']}
@@ -103,7 +103,7 @@ def pooled_tables(run,root,rows,pairs,u,ct=None):
     # Recompute selected paired changes using the existing backend, never filter a pre-averaged delta.
     allpairs=u.backend.call('compare_results',{'dimension':'references'})['paired_rows'];sens=[r for r in allpairs if r.get('cell_type')==ct]
     write(t/'reference_sensitivity.tsv',sens,['sample','caller','delta_precision_pp','delta_recall_pp','delta_f1_pp'])
-    write(t/'plot_sensitivity.tsv',[{'Sample':r['sample'],'Tool':r['caller'],'Metric':m,'Delta':r['delta_'+k+'_pp']} for r in sens for k,m in [('precision','Precision'),('recall','Recall'),('f1','F1')]],['Sample','Tool','Metric','Delta'])
+    write(t/'plot_sensitivity.tsv',[{'Sample':r['sample'],'Tool':r['caller'],'Metric':m,'Delta':r['delta_'+k+'_pp'],'Direction':r['direction']} for r in sens for k,m in [('precision','Precision'),('recall','Recall'),('f1','F1')]],['Sample','Tool','Metric','Delta','Direction'])
     ranks=[]
     for r in rows:
         rr=[x for x in rows if x['sample']==r['sample'] and x['reference_id']==r['reference_id'] and x['f1'] is not None]
@@ -125,7 +125,7 @@ def build(run,scope,out,rscript='Rscript'):
             raw=[r for r in data['per_cell'] if r['reference_id']==ref];eligible=[r for r in raw if r['included']]
             eligibility.append({'Reference':u.labels.get(ref,ref),'Cells before':len({r['unit'] for r in raw}),'Cells after':len({r['unit'] for r in eligible}),'Evaluations before':len(raw),'Evaluations after':len(eligible)})
         write(out/'tables/eligibility_counts.tsv',eligibility)
-        labels=[{'reference_id':ref,'label':u.labels.get(ref,ref)} for ref in sorted({r['reference_id'] for r in data['per_sample']})];write(out/'tables/plot_reference_labels.tsv',labels)
+        labels=[{'reference_id':ref,'label':u.labels.get(ref,ref)} for ref in [x for label in u.scope['references'] for x in u.labels if u.labels[x]==label]];write(out/'tables/plot_reference_labels.tsv',labels)
         commands.append({'argv':[rscript,'--vanilla',str(code/'smartseq_driver.R'),str(code/'fixed_plots.R'),str(out)],'shell':False})
         with (out/'provenance/R.log').open('w') as log:subprocess.run(commands[-1]['argv'],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=300)
         strata=[('Smart-seq2',out,{'counts':data['patient_counts'],'summaries':data['summaries'],'means':data['concordance_summary'],'sensitivity':data['reference_sensitivity'],'checks':[]})]

@@ -4,7 +4,7 @@ import statistics
 from collections import defaultdict
 
 METRICS = ('precision', 'recall', 'f1')
-BASE, INTERSECTION = 'WES_hap_PASS3', 'WES_GATK_FreeBayes_shared'
+from .references import reference_ids, pair, pair_info
 
 
 def finite(value):
@@ -102,24 +102,25 @@ def concordance(rows, weighting):
 
 def reference_comparison(rows, policy):
     index = {(r['sample'],r['unit'],r['caller'],r['reference_id']):r for r in rows}
+    ref_pair=pair(policy.get('reference_order',reference_ids(rows)))
     paired = []
     for r in rows:
-        if r['reference_id']!=BASE:
+        if not ref_pair or r['reference_id']!=ref_pair[0]:
             continue
-        s = index.get((r['sample'],r['unit'],r['caller'],INTERSECTION))
+        s = index.get((r['sample'],r['unit'],r['caller'],ref_pair[1]))
         if s is not None and eligible(r,policy) and eligible(s,policy):
-            pair = {'sample':r['sample'],'cell':r['unit'],'caller':r['caller']}
+            paired_row = {'sample':r['sample'],'cell':r['unit'],'caller':r['caller'],**pair_info(ref_pair)}
             for m in METRICS:
                 valid = finite(r[m]) and finite(s[m])
-                pair[m+'_base'] = r[m] if valid else None
-                pair[m+'_intersection'] = s[m] if valid else None
-            paired.append(pair)
+                paired_row[m+'_base'] = r[m] if valid else None
+                paired_row[m+'_intersection'] = s[m] if valid else None
+            paired.append(paired_row)
     groups = defaultdict(list)
     for r in paired:
         groups[r['sample'],r['caller']].append(r)
     patients = []
     for (p,c),rr in sorted(groups.items()):
-        r = {'sample':p,'caller':c,'paired_cells':len(rr)}
+        r = {'sample':p,'caller':c,'paired_cells':len(rr),**pair_info(ref_pair)}
         for m in METRICS:
             r[m+'_base'] = mean([v[m+'_base'] for v in rr])
             r[m+'_intersection'] = mean([v[m+'_intersection'] for v in rr])

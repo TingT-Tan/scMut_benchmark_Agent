@@ -1,1 +1,0 @@
-Synthetic example, previously computed with RTG and fixed R. Counts and metrics unchanged; location-only provenance sanitized for distribution. No AI generated for this release example. Original source hashes may describe pre-sanitization metadata.

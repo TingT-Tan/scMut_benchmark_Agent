@@ -3,6 +3,7 @@ import base64,json,html
 from pathlib import Path
 from .presentation import table
 from .brand import logo,favicon
+from .references import direction
 
 def panel_key(section,stratum,reference=''):return '|'.join((section,stratum,reference))
 def read(p):
@@ -106,7 +107,7 @@ def render(out,u,data,manifest,strata):
    else:body+='<p>No defined pairwise results in this cell-type scope.</p>'
   body+='</div>'
  if has_references:
-  body+='<div id="references"><h3>3.4 Reference-set sensitivity</h3><p>Direction: '+esc(labels.get('WES_GATK_FreeBayes_shared','GATK+FreeBayes'))+' − '+esc(labels.get('WES_hap_PASS3','GATK-only'))+'; changes are in percentage points.</p>'
+  body+='<div id="references"><h3>3.4 Reference-set sensitivity</h3><p>Direction: '+esc(direction(u.backend.reference_pair(),labels))+'; changes are in percentage points.</p>'
   for ct,root,t in strata:
    body+='<h4>'+esc(ct)+'</h4>'
    if t['sensitivity']:
@@ -125,7 +126,7 @@ def render(out,u,data,manifest,strata):
   command='scmut interpret --report '+shlex.quote(str(out))+' --out '+shlex.quote(str(out)+'_ai_retry')+' --api-env "$HOME/.config/scmut/api.env" --yes'
   body+='<p class="notice">AI interpretation unavailable. The complete statistical report is available.</p><p>Retry AI interpretation in a terminal (API configuration required; no RTG or R rerun):</p><pre>'+esc(command)+'</pre>'
  if status.get('status')=='complete':body+=fold('Interpretation evidence and source','<p>Model: '+esc(status.get('model','Unknown'))+' · generated '+esc(status.get('generated_at','Unknown'))+'</p><a download href="provenance/interpretation.json">Structured interpretation and evidence</a>')
- methods='<p>Precision = TP_call / (TP_call + FP); Recall = TP_truth / (TP_truth + FN). Per-unit F1 retains the evaluated harmonic-mean and zero-denominator rules. Defined sample metrics are averaged arithmetically. F1 boxplots retain median-based caller ordering; summary tables retain means. Missing metrics are excluded and never filled with zero.</p><p>Smart-seq2 averages eligible cells within each patient, then weights patients equally; reference comparisons use common eligible cells. Jaccard averages defined sample pairs; for Smart-seq2 it first averages cells within patient, then weights patients equally. Both-empty sets remain undefined. Cell types are summarized separately.</p><p>Scope: biallelic SNV record-ALT, original record FILTER and callable BED rules. GT and FORMAT FT are not newly interpreted. No RTG, VCF normalization or variant calling was run for this export. GATK+FreeBayes is the intersection reference. Fixed R functions, colors, dimensions, jitter seed and height=0 are retained.</p><p>Paired F1 inference is displayed only for complete pairing with at least six independent patients under this project’s display rule. Other scopes do not enable the module. Smart-seq2 paired significance testing is not implemented in its validated source workflow.</p>'
+ methods='<p>Precision = TP_call / (TP_call + FP); Recall = TP_truth / (TP_truth + FN). Per-unit F1 retains the evaluated harmonic-mean and zero-denominator rules. Defined sample metrics are averaged arithmetically. F1 boxplots retain median-based caller ordering; summary tables retain means. Missing metrics are excluded and never filled with zero.</p><p>Smart-seq2 averages eligible cells within each patient, then weights patients equally; reference comparisons use common eligible cells. Jaccard averages defined sample pairs; for Smart-seq2 it first averages cells within patient, then weights patients equally. Both-empty sets remain undefined. Cell types are summarized separately.</p><p>Scope: biallelic SNV record-ALT, original record FILTER and callable BED rules. GT and FORMAT FT are not newly interpreted. No RTG, VCF normalization or variant calling was run for this export. Reference names come from explicit input metadata. Fixed R functions, colors, dimensions, jitter seed and height=0 are retained.</p><p>Paired F1 inference is displayed only for complete pairing with at least six independent patients under this project’s display rule. Other scopes do not enable the module. Smart-seq2 paired significance testing is not implemented in its validated source workflow.</p>'
  lineage=out/'provenance/benchmark_lineage.json'
  if lineage.is_file():
   record=json.loads(lineage.read_text())

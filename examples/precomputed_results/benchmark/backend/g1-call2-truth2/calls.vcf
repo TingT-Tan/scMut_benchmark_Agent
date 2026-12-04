@@ -1,6 +1,0 @@
-##fileformat=VCFv4.2
-##contig=<ID=chr1>
-#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
-chr1	10	.	A	C	.	PASS	.
-chr1	20	.	A	G	.	PASS	.
-chr1	40	.	A	T	.	PASS	.

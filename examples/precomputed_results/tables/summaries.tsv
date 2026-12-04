@@ -1,5 +1,0 @@
-caller	f1_defined_units	f1_macro	level	platform	precision_defined_units	precision_macro	rank_f1	recall_defined_units	recall_macro	reference_id	samples	units
-Monopogen	2	0.8	pool	10x	2	0.6666666666666666	1	2	1.0	WES_GATK_FreeBayes_shared	2	2
-Strelka2	2	0.5	pool	10x	2	0.5	2	2	0.5	WES_GATK_FreeBayes_shared	2	2
-Monopogen	2	0.6666666666666666	pool	10x	2	0.6666666666666666	2	2	0.6666666666666666	WES_hap_PASS3	2	2
-Strelka2	2	0.8	pool	10x	2	1.0	1	2	0.6666666666666666	WES_hap_PASS3	2	2

@@ -96,8 +96,24 @@ class APIAgent:
             raise RuntimeError('Maximum tool steps exceeded; no unsupported answer returned')
         finally:self.save()
     def confirm(self,pid):
+        # Trusted confirmation dispatches the registered executor exactly once;
+        # starting a job must not depend on another model choosing to execute it.
         self.analysis.approve(pid)
-        return self.ask('Trusted terminal user explicitly confirmed immutable plan '+pid+'. Execute only this approved plan, inspect returned status/evidence and finish. Do not approve other plans.')
+        arguments={'plan_id':pid};call_id='confirmed_'+uuid.uuid4().hex
+        self.messages.append({'role':'user','content':'Trusted terminal user confirmed immutable plan '+pid})
+        self.messages.append({'role':'assistant','content':None,'tool_calls':[{'id':call_id,'type':'function','function':{'name':'execute_plan','arguments':json.dumps(arguments)}}]})
+        try:
+            value=self.analysis.call('execute_plan',arguments)
+            entry={'tool':'execute_plan','arguments':arguments,'result':value,'success':True,'origin':'trusted_terminal_confirmation'}
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError) as exc:
+            value={'error':str(exc).replace(self.transport.key,'[REDACTED]')}
+            entry={'tool':'execute_plan','arguments':arguments,'result':value,'success':False,'origin':'trusted_terminal_confirmation'}
+            self.calls.append(entry);self.messages.append({'role':'tool','tool_call_id':call_id,'content':json.dumps(value)});self.save()
+            raise RuntimeError(value['error']) from None
+        self.calls.append(entry);self.messages.append({'role':'tool','tool_call_id':call_id,'content':json.dumps(value)});self.save()
+        response=self.ask('The trusted confirmation has already invoked execute_plan. Explain the returned execution status briefly. Do not execute the plan again; do not approve any other plan.')
+        response['tool_calls']=[entry]+response['tool_calls']
+        return response
     def close(self):pass
 
 # Reused workspace prompt, with no Codex-transport dependency.

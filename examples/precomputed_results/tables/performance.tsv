@@ -1,9 +1,0 @@
-backend	caller	eligible_calls	eligible_truth	evaluation_mode	f1	fn	fp	level	mode	platform	precision	recall	reference_id	sample	tp_call	tp_truth	unit
-rtg	Monopogen	3	3	record-alt	0.6666666666666666	1	1	pool	reference	10x	0.6666666666666666	0.6666666666666666	WES_hap_PASS3	Demo1	2	2	Demo1
-rtg	Monopogen	3	2	record-alt	0.8	0	1	pool	reference	10x	0.6666666666666666	1.0	WES_GATK_FreeBayes_shared	Demo1	2	2	Demo1
-rtg	Strelka2	2	3	record-alt	0.8	1	0	pool	reference	10x	1.0	0.6666666666666666	WES_hap_PASS3	Demo1	2	2	Demo1
-rtg	Strelka2	2	2	record-alt	0.5	1	1	pool	reference	10x	0.5	0.5	WES_GATK_FreeBayes_shared	Demo1	1	1	Demo1
-rtg	Monopogen	3	3	record-alt	0.6666666666666666	1	1	pool	reference	10x	0.6666666666666666	0.6666666666666666	WES_hap_PASS3	Demo2	2	2	Demo2
-rtg	Monopogen	3	2	record-alt	0.8	0	1	pool	reference	10x	0.6666666666666666	1.0	WES_GATK_FreeBayes_shared	Demo2	2	2	Demo2
-rtg	Strelka2	2	3	record-alt	0.8	1	0	pool	reference	10x	1.0	0.6666666666666666	WES_hap_PASS3	Demo2	2	2	Demo2
-rtg	Strelka2	2	2	record-alt	0.5	1	1	pool	reference	10x	0.5	0.5	WES_GATK_FreeBayes_shared	Demo2	1	1	Demo2

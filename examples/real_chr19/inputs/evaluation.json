@@ -1,0 +1,14 @@
+{
+  "backend": "rtg",
+  "backend_memory": "1G",
+  "backend_threads": 1,
+  "backend_timeout": 600,
+  "evaluation_mode": "record-alt",
+  "fasta": "/reference/genome.fa",
+  "filter": "PASS_or_dot",
+  "manifest": "calls.tsv",
+  "max_steps": 8,
+  "sdf": "/reference/genome.sdf",
+  "truth_manifest": "truths.tsv",
+  "variation_threshold": 0.2
+}

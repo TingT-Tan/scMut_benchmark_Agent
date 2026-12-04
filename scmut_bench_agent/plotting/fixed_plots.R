@@ -151,7 +151,7 @@ p <- ggplot(summary_df, aes(y = Tool, x = Median)) +
   ) +
   labs(
     title = "Performance changes across WES references",
-    subtitle = "GATK+FreeBayes - GATK-only",
+    subtitle = attr(summary_df,"reference_direction"),
     x = "Change (percentage points)",
     y = NULL,
     caption = paste0("Points indicate median changes; horizontal lines represent IQR (n = ",n_samples,").")

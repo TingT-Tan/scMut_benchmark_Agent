@@ -10,13 +10,15 @@ if(op %in% c("plot_precision_recall","plot_f1")) {
     else plot_f1(x,ref,dest)
   }
 } else if(op=="plot_reference_sensitivity") {
-  x<-d[d$Reference=="GATK-only",];y<-d[d$Reference=="GATK+FreeBayes",]
+  refs<-unique(d$Reference);if(length(refs)!=2) stop("Select exactly two reference IDs")
+  x<-d[d$Reference==refs[1],];y<-d[d$Reference==refs[2],]
   z<-merge(x,y,by=c("Sample","Tool"),suffixes=c("_GATK","_Consensus"))
-  if(nrow(z)==0) stop("No paired standard references in selected scope")
+  if(nrow(z)==0) stop("No paired selected references in selected scope")
   long<-z %>% transmute(Sample,Tool,Precision=100*(Precision_Consensus-Precision_GATK),Recall=100*(Sensitivity_Consensus-Sensitivity_GATK),F1=100*(F_measure_Consensus-F_measure_GATK)) %>% pivot_longer(c(Precision,Recall,F1),names_to="Metric",values_to="Delta") %>% filter(is.finite(Delta))
   if(nrow(long)==0) stop("No defined paired deltas")
   summary<-long %>% group_by(Tool,Metric) %>% summarise(N=n(),Median=median(Delta),Q1=quantile(Delta,.25),Q3=quantile(Delta,.75),.groups="drop") %>% mutate(Tool=factor(Tool,levels=rev(tool_order)),Metric=factor(Metric,levels=c("Precision","Recall","F1")))
   write.table(summary,file.path(out,"reference_delta_plot_data.tsv"),sep="\t",row.names=FALSE,quote=FALSE)
+  attr(summary,'reference_direction')<-paste(refs[2],'minus',refs[1])
   plot_reference_sensitivity(summary,length(unique(long$Sample)),file.path(out,op))
 } else if(op=="plot_jaccard") {
   stopifnot(length(unique(d$platform))==1,length(unique(d$level))==1)

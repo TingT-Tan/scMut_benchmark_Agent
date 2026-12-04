@@ -50,8 +50,13 @@ def guard_rank_claims(message, evidence):
                     if row is not None and not row[field]:
                         raise ValueError('Contradictory ' + metric + ' rank for ' + caller + ' under ' + g['reference'] + '. Use computed metric_ranks: ' + str(ranks['rows']))
     deltas = [r for e in evidence for r in e.get('reference_delta_facts', [])]
-    if (groups or deltas) and re.search(r'GATK-only\s*(?:−|minus|-)\s*GATK\+FreeBayes', message, re.I):
-        raise ValueError('Reference-change reporting direction is GATK+FreeBayes minus GATK-only, in percentage points; use returned paired deltas')
+    directions={g.get('reference_delta_direction') for g in groups}|{r.get('direction') for r in deltas}
+    for supplied in directions-{None}:
+        if ' minus ' not in supplied:continue
+        target,base=supplied.split(' minus ',1)
+        reverse=re.escape(base)+r'\s*(?:−|minus|-)\s*'+re.escape(target)
+        if re.search(reverse,message,re.I):
+            raise ValueError('Reference-change reporting direction is '+supplied+', in percentage points; use returned paired deltas')
     for sentence in re.split(r'[;\n]', message):
         for row in deltas:
             if row['caller'].lower() not in sentence.lower():continue
@@ -60,4 +65,4 @@ def guard_rank_claims(message, evidence):
                 hit=re.search(r'(?:Δ|delta\s*)'+metric+r'\s*(?:is|=|:)\s*([+−-]?\d+(?:\.\d+)?)\s*(?:pp|percentage points)',sentence,re.I)
                 expected=row.get('delta_'+metric+'_pp')
                 if hit and expected is not None and abs(float(hit.group(1).replace('−','-'))-round(expected,1))>.051:
-                    raise ValueError('Contradictory reference delta for '+row['caller']+' '+metric+'; GATK+FreeBayes minus GATK-only: '+str(expected)+' percentage points')
+                    raise ValueError('Contradictory reference delta for '+row['caller']+' '+metric+'; '+str(row.get('direction','returned reference contrast'))+': '+str(expected)+' percentage points')

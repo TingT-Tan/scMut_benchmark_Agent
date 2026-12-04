@@ -1,6 +1,0 @@
-Saved performance and Jaccard tables reused without modification.
-Scanned deduplicated caller sets match saved eligible_calls.
-All saved Jaccards match scanned sets.
-Two consecutive fixed R runs: PNG hashes and jitter coordinates identical.
-Pair means average sample Jaccards.
-See pairwise eligibility status files.

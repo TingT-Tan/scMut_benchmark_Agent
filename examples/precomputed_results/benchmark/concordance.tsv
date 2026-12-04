@@ -1,3 +1,0 @@
-sample	platform	level	unit	caller_a	caller_b	intersection	union	only_a	only_b	jaccard
-Demo1	10x	pool	Demo1	Monopogen	Strelka2	1	4	2	1	0.25
-Demo2	10x	pool	Demo2	Monopogen	Strelka2	1	4	2	1	0.25

@@ -1,0 +1,7 @@
+bed	reference_id	sample	unit	vcf	vcf_sample
+regions/P4.bed	GATK-only	P4_cSCC	P4_cSCC	truths/P4/GATK-only.vcf.gz	P4_cSCC_SRR11870473
+regions/P4.bed	GATK+FreeBayes	P4_cSCC	P4_cSCC	truths/P4/GATK+FreeBayes.vcf.gz	P4_cSCC_SRR11870473
+regions/P5.bed	GATK-only	P5_cSCC	P5_cSCC	truths/P5/GATK-only.vcf.gz	P5_cSCC_SRR11870475
+regions/P5.bed	GATK+FreeBayes	P5_cSCC	P5_cSCC	truths/P5/GATK+FreeBayes.vcf.gz	P5_cSCC_SRR11870475
+regions/P6.bed	GATK-only	P6_cSCC	P6_cSCC	truths/P6/GATK-only.vcf.gz	P6_cSCC_SRR11870477
+regions/P6.bed	GATK+FreeBayes	P6_cSCC	P6_cSCC	truths/P6/GATK+FreeBayes.vcf.gz	P6_cSCC_SRR11870477

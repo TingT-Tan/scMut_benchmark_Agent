@@ -5,6 +5,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from .presentation import table, write_tsv, DEFAULT_REFERENCE_LABELS as labels
 from .inputs import Bed, inspect_vcf
+from .references import reference_ids, reference_order, pair, direction, labels_for
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,8 +17,9 @@ def render(source, out, rscript, reference_labels=None, cell_type=None):
     labels.update(reference_labels or {})
     config = json.loads((source / "config.json").read_text())
     data = json.loads((source / "results.json").read_text())
-    for ref in {r["reference_id"] for r in data["per_sample"] if r.get("reference_id")}:
-        labels.setdefault(ref, ref)
+    refs=reference_order(data["per_sample"],config.get("truths",[]))
+    labels=labels_for(refs,reference_labels)
+    ref_pair=pair(refs)
     import re
     if any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+ -]*", x) for x in labels.values()):
         raise ValueError("Reference display names must use letters, digits, spaces, _, ., + or -")
@@ -128,6 +130,7 @@ def render(source, out, rscript, reference_labels=None, cell_type=None):
     conc = data["concordance"]
     summ = data["summaries"]
     sens = data["reference_sensitivity"]
+    plot_sens=[r for r in sens if ref_pair and (r.get("reference_a"),r.get("reference_b"))==ref_pair]
     for name, rows in [
         ("performance", perf),
         ("summaries", summ),
@@ -171,8 +174,9 @@ def render(source, out, rscript, reference_labels=None, cell_type=None):
             Tool=r["caller"],
             Metric=m,
             Delta=r["delta_" + k + "_pp"],
+            Direction=direction(ref_pair,labels),
         )
-        for r in sens
+        for r in plot_sens
         for k, m in [("precision", "Precision"), ("recall", "Recall"), ("f1", "F1")]
     ]
     write_tsv(t / "plot_sensitivity.tsv", deltas)
@@ -361,11 +365,9 @@ def render(source, out, rscript, reference_labels=None, cell_type=None):
             note = status.read_text().strip()
             content = img(label + "_pairwise") if note == "Enabled" else "<p>" + esc(note) + "</p>"
             body += details(esc(label), content)
-    if any(r.get("delta_" + m + "_pp") is not None for r in sens for m in ("precision", "recall", "f1")) and {"WES_hap_PASS3", "WES_GATK_FreeBayes_shared"} <= {
-        r.get("reference_id") for r in perf
-    }:
+    if ref_pair and any(r.get("delta_" + m + "_pp") is not None for r in plot_sens for m in ("precision", "recall", "f1")):
         body += (
-            "<h2>Step 4. Optional analyses</h2><h3>Reference-set sensitivity</h3><p>GATK+FreeBayes − GATK-only; paired samples are listed in the detailed table. Changes are percentage points.</p>"
+            "<h2>Step 4. Optional analyses</h2><h3>Reference-set sensitivity</h3><p>"+esc(direction(ref_pair,labels))+"; paired samples are listed in the detailed table. Changes are percentage points.</p>"
             + img("reference_sensitivity")
             + img("reference_ranks")
         )
@@ -381,8 +383,8 @@ def render(source, out, rscript, reference_labels=None, cell_type=None):
                     {
                         "Sample": s,
                         "Caller": c,
-                        "GATK-only rank": z.get(labels["WES_hap_PASS3"]),
-                        "GATK+FreeBayes rank": z.get(labels["WES_GATK_FreeBayes_shared"]),
+                        labels[ref_pair[0]]+" rank": z.get(labels[ref_pair[0]]),
+                        labels[ref_pair[1]]+" rank": z.get(labels[ref_pair[1]]),
                     }
                 )
         body += details("Per-sample ranks", table(rr, list(rr[0]))) + details(
@@ -393,7 +395,7 @@ def render(source, out, rscript, reference_labels=None, cell_type=None):
     body += '<h2>Step 5. Downloads and methods</h2><p><a href="figures.zip">Download figures</a> · <a href="tables.zip">Download result tables</a> · <a href="complete_results.zip">Download complete results</a></p>'
     body += details(
         "Methods and reproducibility",
-        "<p>Precision = TP_call/(TP_call+FP); Recall = TP_truth/(TP_truth+FN); F1 is their harmonic mean. Tables use arithmetic means of defined per-sample metrics; missing values are excluded. F1 plots order callers by median, with fixed-order tie breaking. GATK+FreeBayes is the intersection reference set.</p><p>Unique biallelic SNV ALT records use record FILTER and sample callable BED. Jaccard uses exact allele sets. Reference matching uses RTG vcfeval on site-only records with --sample ALT,ALT --squash-ploidy. GT and FORMAT FT are ignored. Separate ALT records remain separate. Genome assembly, sample aliases, and same-locus ALT representation remain validation considerations. No normalization was performed for this report.</p><p>RTG 3.13; fixed R module 1.0.0. R session versions and plotting provenance accompany the download. Input sequence checks do not establish patient identity.</p>",
+        "<p>Precision = TP_call/(TP_call+FP); Recall = TP_truth/(TP_truth+FN); F1 is their harmonic mean. Tables use arithmetic means of defined per-sample metrics; missing values are excluded. F1 plots order callers by median, with fixed-order tie breaking. Reference names are supplied in the input metadata.</p><p>Unique biallelic SNV ALT records use record FILTER and sample callable BED. Jaccard uses exact allele sets. Reference matching uses RTG vcfeval on site-only records with --sample ALT,ALT --squash-ploidy. GT and FORMAT FT are ignored. Separate ALT records remain separate. Genome assembly, sample aliases, and same-locus ALT representation remain validation considerations. No normalization was performed for this report.</p><p>RTG 3.13; fixed R module 1.0.0. R session versions and plotting provenance accompany the download. Input sequence checks do not establish patient identity.</p>",
     )
     if cell_type is not None and config['backend']=='snv-demo':
         body = '<p>Synthetic demonstration: restricted exact biallelic SNV allele-set backend; RTG was not executed.</p>' + body

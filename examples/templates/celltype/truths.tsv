@@ -1,3 +1,3 @@
 sample	reference_id	vcf	vcf_sample	bed
-PatientA	WES_hap_PASS3	/data/PatientA_truth.vcf.gz	PatientA	/data/PatientA_callable.bed
-PatientA	WES_GATK_FreeBayes_shared	/data/PatientA_intersection.vcf.gz	PatientA	/data/PatientA_callable.bed
+PatientA	GATK-only	truths/PatientA_truth.vcf.gz	PatientA	regions/PatientA_callable.bed
+PatientA	GATK+FreeBayes	truths/PatientA_intersection.vcf.gz	PatientA	regions/PatientA_callable.bed

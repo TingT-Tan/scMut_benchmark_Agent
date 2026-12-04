@@ -45,6 +45,7 @@ if ('Delta' %in% names(d)) {
   d$Metric <- factor(d$Metric,levels=c('Precision','Recall','F1'))
   ss <- d %>% filter(!is.na(Delta)) %>% group_by(Tool,Metric) %>% summarise(N=n(),Median=median(Delta),Q1=quantile(Delta,.25),Q3=quantile(Delta,.75),.groups='drop')
   write.table(ss,file.path(t,'delta_median_IQR.tsv'),sep='\t',row.names=FALSE,quote=FALSE)
+  attr(ss,'reference_direction')<-if('Direction' %in% names(d)) unique(d$Direction)[1] else NULL
   if(nrow(ss)) plot_reference_sensitivity(ss,length(unique(d$Sample)),file.path(f,'reference_sensitivity'))
   r <- read('plot_ranks.tsv')
   if ('Rank' %in% names(r)) {

@@ -1,0 +1,2 @@
+sample	caller	platform	level	unit	cell_type	vcf	bed
+PatientA	GATK	10x	celltype	Epithelial	Epithelial	calls/PatientA_Epithelial.vcf.gz	regions/PatientA.bed

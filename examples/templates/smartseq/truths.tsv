@@ -1,3 +1,3 @@
 sample	wes_id	reference_id	vcf	vcf_sample
-PatientA	WESA	WES_hap_PASS3	/data/PatientA_WESA_truth.vcf.gz	WESA
-PatientA	WESA	WES_GATK_FreeBayes_shared	/data/PatientA_WESA_intersection.vcf.gz	WESA
+PatientA	WESA	GATK-only	truths/PatientA_WESA_truth.vcf.gz	WESA
+PatientA	WESA	GATK+FreeBayes	truths/PatientA_WESA_intersection.vcf.gz	WESA

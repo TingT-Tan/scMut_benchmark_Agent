@@ -1,0 +1,5 @@
+{
+  "evaluation": "../../inputs/evaluation.json",
+  "output": ".",
+  "rscript": "Rscript"
+}

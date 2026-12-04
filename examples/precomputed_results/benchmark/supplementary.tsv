@@ -1,3 +1,0 @@
-kind	group	references	shared_callers	reversed_pairs	applicable	reason	flagged	inference
-reference_ranking	"[""Demo1"", ""10x"", ""pool"", ""Demo1""]"	"[""WES_GATK_FreeBayes_shared"", ""WES_hap_PASS3""]"	"[""Monopogen"", ""Strelka2""]"	"[[""Monopogen"", ""Strelka2""]]"	True	At least two common callers have defined metrics under both references.	True	within-unit pairwise ordering reversals; ties are not reversals
-reference_ranking	"[""Demo2"", ""10x"", ""pool"", ""Demo2""]"	"[""WES_GATK_FreeBayes_shared"", ""WES_hap_PASS3""]"	"[""Monopogen"", ""Strelka2""]"	"[[""Monopogen"", ""Strelka2""]]"	True	At least two common callers have defined metrics under both references.	True	within-unit pairwise ordering reversals; ties are not reversals

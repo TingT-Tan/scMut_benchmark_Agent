@@ -33,7 +33,7 @@ if('delta_f1_pp' %in% names(d) && any(is.finite(d$delta_f1_pp))) {
  ranking<-d %>% group_by(caller) %>% summarise(v=mean(f1_base,na.rm=TRUE),.groups='drop')
  lev<-ranking$caller[order(-ranking$v,match(ranking$caller,smart_order),na.last=TRUE)]
  ss<-d %>% group_by(caller) %>% summarise(N=sum(is.finite(delta_f1_pp)),Median_delta=median(delta_f1_pp,na.rm=TRUE),Q1=quantile(delta_f1_pp,.25,na.rm=TRUE),Q3=quantile(delta_f1_pp,.75,na.rm=TRUE),Mean_old=mean(f1_base,na.rm=TRUE),Mean_new=mean(f1_intersection,na.rm=TRUE),.groups='drop') %>% filter(N>0) %>% mutate(Tool=factor(caller,levels=rev(lev)))
- attr(ss,'reference_direction')<-paste(labels$label[labels$reference_id=='WES_GATK_FreeBayes_shared'],'−',labels$label[labels$reference_id=='WES_hap_PASS3'])
+ attr(ss,'reference_direction')<-paste(labels$label[2],'−',labels$label[1])
  write.table(ss,file.path(t,'reference_F1_change_plot_data.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
  plot_smart_reference_f1(ss,file.path(f,'reference_F1_change'))
 }

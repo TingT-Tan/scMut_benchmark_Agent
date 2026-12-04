@@ -11,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import __version__
+from .references import reference_order
 from .inputs import Bed, Fasta, InputError, dump, identity_conflict, inspect_vcf, sha
 
 SEMANTICS = {
@@ -709,13 +710,10 @@ class Engine:
                 if r["f1"] is not None:
                     bygroup[group_key(r)][r["reference_id"]][r["caller"]] = r["f1"]
             for g, refs in sorted(bygroup.items()):
-                for a, b in itertools.combinations(sorted(refs), 2):
+                for a, b in itertools.combinations(reference_order(list(refs), self.c.get("truths", [])), 2):
                     shared = sorted(refs[a].keys() & refs[b].keys())
                     for caller in shared:
-                        if {a, b} == {"WES_GATK_FreeBayes_shared", "WES_hap_PASS3"}:
-                            ref_a, ref_b = "WES_hap_PASS3", "WES_GATK_FreeBayes_shared"
-                        else:
-                            ref_a, ref_b = a, b
+                        ref_a, ref_b = a, b
                         aa = next(
                             r
                             for r in rows
@@ -747,12 +745,7 @@ class Engine:
                                 caller=caller,
                                 reference_a=ref_a,
                                 reference_b=ref_b,
-                                contrast_label=(
-                                    "GATK＋FreeBayes 交集参考减去 GATK 参考"
-                                    if {a, b}
-                                    == {"WES_GATK_FreeBayes_shared", "WES_hap_PASS3"}
-                                    else f"{ref_b} minus {ref_a}"
-                                ),
+                                contrast_label=f"{ref_b} minus {ref_a}",
                                 **deltas,
                             )
                         )

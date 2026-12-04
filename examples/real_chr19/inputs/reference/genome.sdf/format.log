@@ -1,0 +1,76 @@
+2026-12-03 07:43:02 serial = 27182818284
+2026-12-03 07:43:02 email = anon
+2026-12-03 07:43:02 RTG version = RTG Tools 3.13 / Core c27844a5bb (2025-05-27)
+2026-12-03 07:43:02 file.encoding = UTF-8
+2026-12-03 07:43:02 file.separator = /
+2026-12-03 07:43:02 host.name = Ruijin1
+2026-12-03 07:43:02 java.class.path = /opt/scmut/share/rtg-tools-3.13-0/RTG.jar
+2026-12-03 07:43:02 java.class.version = 66.0
+2026-12-03 07:43:02 java.home = /home/tantingting/miniconda3/lib/jvm
+2026-12-03 07:43:02 java.io.tmpdir = /tmp
+2026-12-03 07:43:02 java.library.path = /opt/scmut/share/rtg-tools-3.13-0
+2026-12-03 07:43:02 java.runtime.name = OpenJDK Runtime Environment
+2026-12-03 07:43:02 java.runtime.version = 22.0.1-internal-adhoc.conda.src
+2026-12-03 07:43:02 java.specification.name = Java Platform API Specification
+2026-12-03 07:43:02 java.specification.vendor = Oracle Corporation
+2026-12-03 07:43:02 java.specification.version = 22
+2026-12-03 07:43:02 java.vendor = N/A
+2026-12-03 07:43:02 java.vendor.url = https://openjdk.org/
+2026-12-03 07:43:02 java.vendor.url.bug = https://bugreport.java.com/bugreport/
+2026-12-03 07:43:02 java.version = 22.0.1-internal
+2026-12-03 07:43:02 java.version.date = 2024-04-16
+2026-12-03 07:43:02 java.vm.info = mixed mode, sharing
+2026-12-03 07:43:02 java.vm.name = OpenJDK 64-Bit Server VM
+2026-12-03 07:43:02 java.vm.specification.name = Java Virtual Machine Specification
+2026-12-03 07:43:02 java.vm.specification.vendor = Oracle Corporation
+2026-12-03 07:43:02 java.vm.specification.version = 22
+2026-12-03 07:43:02 java.vm.vendor = Oracle Corporation
+2026-12-03 07:43:02 java.vm.version = 22.0.1-internal-adhoc.conda.src
+2026-12-03 07:43:02 jdk.debug = release
+2026-12-03 07:43:02 lang.version = 22.0.1-internal
+2026-12-03 07:43:02 line.separator = 
+
+2026-12-03 07:43:02 models.dir = /opt/scmut/share/rtg-tools-3.13-0/models
+2026-12-03 07:43:02 nashorn.option.no.deprecation.warning = true
+2026-12-03 07:43:02 native.encoding = ANSI_X3.4-1968
+2026-12-03 07:43:02 os.arch = amd64
+2026-12-03 07:43:02 os.freememory = 29973274624
+2026-12-03 07:43:02 os.name = Linux
+2026-12-03 07:43:02 os.totalmemory = 675936784384
+2026-12-03 07:43:02 os.version = 6.5.0-21-generic
+2026-12-03 07:43:02 path.separator = :
+2026-12-03 07:43:02 polyglot.js.nashorn-compat = true
+2026-12-03 07:43:02 processor.arch = amd64
+2026-12-03 07:43:02 processor.count = 112
+2026-12-03 07:43:02 references.dir = /opt/scmut/share/rtg-tools-3.13-0/references
+2026-12-03 07:43:02 runtime.freememory = 2155330696
+2026-12-03 07:43:02 runtime.maxmemory = 608375406592
+2026-12-03 07:43:02 runtime.totalMemory = 2181038080
+2026-12-03 07:43:02 stderr.encoding = ANSI_X3.4-1968
+2026-12-03 07:43:02 stdout.encoding = ANSI_X3.4-1968
+2026-12-03 07:43:02 sun.arch.data.model = 64
+2026-12-03 07:43:02 sun.boot.library.path = /home/tantingting/miniconda3/lib/jvm/lib
+2026-12-03 07:43:02 sun.cpu.endian = little
+2026-12-03 07:43:02 sun.io.unicode.encoding = UnicodeLittle
+2026-12-03 07:43:02 sun.java.command = /opt/scmut/share/rtg-tools-3.13-0/RTG.jar format -o <EXAMPLE_ROOT>/inputs/reference/genome.sdf <EXAMPLE_ROOT>/inputs/reference/genome.fa
+2026-12-03 07:43:02 sun.java.launcher = SUN_STANDARD
+2026-12-03 07:43:02 sun.jnu.encoding = ANSI_X3.4-1968
+2026-12-03 07:43:02 sun.management.compiler = HotSpot 64-Bit Tiered Compilers
+2026-12-03 07:43:02 talkback = true
+2026-12-03 07:43:02 usage = false
+2026-12-03 07:43:02 user.country = US
+2026-12-03 07:43:02 user.dir = /mnt/storage/tantingting/scmut_env
+2026-12-03 07:43:02 user.home = /home/tantingting
+2026-12-03 07:43:02 user.language = en
+2026-12-03 07:43:02 user.name = tantingting
+2026-12-03 07:43:02 user.timezone = GMT
+2026-12-03 07:43:02 vendor = N/A
+2026-12-03 07:43:02 gzipfix.enabled = true
+2026-12-03 07:43:02 Command line arguments: rtg format -o <EXAMPLE_ROOT>/inputs/reference/genome.sdf <EXAMPLE_ROOT>/inputs/reference/genome.fa
+2026-12-03 07:43:02 Run Id: 94f9b8ac-f4a2-414b-9940-310c1cf13c2f
+2026-12-03 07:43:02 Formatting FASTA data
+2026-12-03 07:43:02 Performing trimming with no trimming
+2026-12-03 07:43:02 Processing "<EXAMPLE_ROOT>/inputs/reference/genome.fa"
+2026-12-03 07:43:03 Writing SDF-Id: de7e8afd-2daa-4783-adb5-5a987b95c1b9
+2026-12-03 07:43:03 Referenced SDF-ID: de7e8afd-2daa-4783-adb5-5a987b95c1b9 Type: DNA Sequences: 1 Max-Length: 58617616 Min-Length: 58617616 Arm: UNKNOWN
+2026-12-03 07:43:03 Finished successfully in 1 s.

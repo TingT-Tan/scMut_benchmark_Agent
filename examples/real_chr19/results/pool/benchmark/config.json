@@ -1,0 +1,307 @@
+{
+  "attachments": [],
+  "backend": "rtg",
+  "backend_memory": "1G",
+  "backend_threads": 1,
+  "backend_timeout": 600,
+  "calls": [
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "GATK",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/GATK.vcf.gz",
+      "vcf_sample": "P4_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "cellsnp-lite",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/cellsnp-lite.vcf.gz",
+      "vcf_sample": "Sample_0"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "Samtools",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/Samtools.vcf.gz",
+      "vcf_sample": "P4_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "Freebayes",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/Freebayes.vcf.gz",
+      "vcf_sample": "P4_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "Varscan2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/Varscan2.vcf.gz",
+      "vcf_sample": "Sample1"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "Strelka2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/Strelka2.vcf.gz",
+      "vcf_sample": "P4_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "Monopogen",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/Monopogen.vcf.gz",
+      "vcf_sample": "P4_cSCC_cr"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "caller": "scSNV",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/calls/P4/scSNV.vcf.gz",
+      "vcf_sample": "SAMPLE"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "GATK",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/GATK.vcf.gz",
+      "vcf_sample": "P5_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "cellsnp-lite",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/cellsnp-lite.vcf.gz",
+      "vcf_sample": "Sample_0"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "Samtools",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/Samtools.vcf.gz",
+      "vcf_sample": "P5_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "Freebayes",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/Freebayes.vcf.gz",
+      "vcf_sample": "P5_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "Varscan2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/Varscan2.vcf.gz",
+      "vcf_sample": "Sample1"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "Strelka2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/Strelka2.vcf.gz",
+      "vcf_sample": "P5_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "Monopogen",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/Monopogen.vcf.gz",
+      "vcf_sample": "P5_cSCC_cr"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "caller": "scSNV",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/calls/P5/scSNV.vcf.gz",
+      "vcf_sample": "SAMPLE"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "GATK",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/GATK.vcf.gz",
+      "vcf_sample": "P6_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "cellsnp-lite",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/cellsnp-lite.vcf.gz",
+      "vcf_sample": "Sample_0"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "Samtools",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/Samtools.vcf.gz",
+      "vcf_sample": "P6_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "Freebayes",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/Freebayes.vcf.gz",
+      "vcf_sample": "P6_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "Varscan2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/Varscan2.vcf.gz",
+      "vcf_sample": "Sample1"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "Strelka2",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/Strelka2.vcf.gz",
+      "vcf_sample": "P6_cSCC"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "Monopogen",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/Monopogen.vcf.gz",
+      "vcf_sample": "P6_cSCC_cr"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "caller": "scSNV",
+      "level": "pool",
+      "platform": "10x",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/calls/P6/scSNV.vcf.gz",
+      "vcf_sample": "SAMPLE"
+    }
+  ],
+  "evaluation_mode": "record-alt",
+  "fasta": "/reference/genome.fa",
+  "filter": "PASS_or_dot",
+  "manifest": "../../../inputs/calls.tsv",
+  "max_steps": 8,
+  "sdf": "/reference/genome.sdf",
+  "truth_manifest": "../../../inputs/truths.tsv",
+  "truths": [
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "reference_id": "GATK-only",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/truths/P4/GATK-only.vcf.gz",
+      "vcf_sample": "P4_cSCC_SRR11870473"
+    },
+    {
+      "bed": "../../../inputs/regions/P4.bed",
+      "reference_id": "GATK+FreeBayes",
+      "sample": "P4_cSCC",
+      "unit": "P4_cSCC",
+      "vcf": "../../../inputs/truths/P4/GATK+FreeBayes.vcf.gz",
+      "vcf_sample": "P4_cSCC_SRR11870473"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "reference_id": "GATK-only",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/truths/P5/GATK-only.vcf.gz",
+      "vcf_sample": "P5_cSCC_SRR11870475"
+    },
+    {
+      "bed": "../../../inputs/regions/P5.bed",
+      "reference_id": "GATK+FreeBayes",
+      "sample": "P5_cSCC",
+      "unit": "P5_cSCC",
+      "vcf": "../../../inputs/truths/P5/GATK+FreeBayes.vcf.gz",
+      "vcf_sample": "P5_cSCC_SRR11870475"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "reference_id": "GATK-only",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/truths/P6/GATK-only.vcf.gz",
+      "vcf_sample": "P6_cSCC_SRR11870477"
+    },
+    {
+      "bed": "../../../inputs/regions/P6.bed",
+      "reference_id": "GATK+FreeBayes",
+      "sample": "P6_cSCC",
+      "unit": "P6_cSCC",
+      "vcf": "../../../inputs/truths/P6/GATK+FreeBayes.vcf.gz",
+      "vcf_sample": "P6_cSCC_SRR11870477"
+    }
+  ],
+  "variation_threshold": 0.2
+}

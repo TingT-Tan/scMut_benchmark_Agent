@@ -1,0 +1,6 @@
+{
+  "original_benchmark_rtg_tasks": 48,
+  "report_generation_rtg_tasks": 0,
+  "interpretation_retry_rtg_tasks": 0,
+  "evidence": "provenance/release_provenance.json"
+}

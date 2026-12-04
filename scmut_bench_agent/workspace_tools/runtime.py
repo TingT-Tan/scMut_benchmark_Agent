@@ -31,8 +31,8 @@ def reference_record(fs,path,settings):
     if record['identity']!=safe_identity(fs,path):raise ValueError('Reference identity changed: '+str(path))
     return record
 
-def verify(records,work):
-    fs=SafeFS([work])
+def verify(records,work,reference_root=None):
+    fs=SafeFS([work]+([reference_root] if reference_root else []))
     roots={r['reference_root'] for r in records if r.get('reference_root')}
     for root in roots:
         expected={r['source'] for r in records if r.get('reference_root')==root}
@@ -54,12 +54,15 @@ def verify(records,work):
             if h.hexdigest()!=r['sha256']:raise ValueError('Input snapshot changed; create a new check')
 
 def preflight(settings,session):
-    key=[str(settings['sif']),identity(settings['sif']),settings['singularity']]
+    key=[str(settings['sif']),identity(settings['sif']),settings['singularity'],settings.get('reference_root')]
     if settings.get('_preflight_key')==key:return
     from .broker import container_command
     p=subprocess.run(container_command(settings,session)[:-3]+['python3','-c',"import shutil,json; x={n:shutil.which(n) for n in ['rtg','bcftools','Rscript']};print(json.dumps(x));raise SystemExit(not all(x.values()))"],capture_output=True,text=True,timeout=60)
     Path(session,'container_preflight.json').write_text(json.dumps({'exit':p.returncode,'tools':p.stdout.strip(),'stderr':p.stderr[-2000:]},indent=2))
     if p.returncode:raise CheckFailure([{'code':'container_backend_unavailable','message':'Required rtg/bcftools/Rscript unavailable in configured SIF; inspect container_preflight.json'}])
+    if settings.get('reference_root'):
+        from ..launch import inspect_reference
+        inspect_reference(settings,session)
     settings['_preflight_key']=key
 
 def inspect_container(cfg,dest,snap,settings):
@@ -77,6 +80,10 @@ def request_fingerprint(fs,work,settings,args):
     records=[]
     for path,kind in fs.walk(work,settings['max_files']):
         records.append([str(path),kind,safe_identity(fs,path) if kind=='file' else None])
+    root=settings.get('reference_root')
+    if root:
+        for path,kind in fs.walk(root,max_files=10000,max_depth=30):
+            records.append([str(path),kind,safe_identity(fs,path) if kind=='file' else None])
     return hashlib.sha256(json.dumps([args,records,identity(settings['sif'])],sort_keys=True).encode()).hexdigest()
 
 def cleanup_failed(session,settings,error):
